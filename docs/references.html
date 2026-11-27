@@ -1541,7 +1541,7 @@ border-radius: 0px;
 
 
 <h1 class="title toc-ignore">Neighbor embedding bibliography</h1>
-<h3 class="subtitle">An annotated reading list, 1969–2021</h3>
+<h3 class="subtitle">An annotated reading list, 1969–2026</h3>
 
 </div>
 
@@ -1551,8 +1551,8 @@ border-radius: 0px;
 with work I found interesting when trying to understand what makes a
 neighbor embedding work. For the original construction, start with <a href="#stochastic-neighbor-embedding-sne">SNE</a> and <a href="#t-distributed-stochastic-neighbor-embedding-t-sne">t-SNE</a>. To
 see how much of the input survives in the map, start with <a href="#neighborhood-preservation">neighborhood preservation</a>.</p>
-<p>The list covers work available by the end of 2021, including
-preprints. Coverage of parametric and out-of-sample methods such as <a href="https://arxiv.org/abs/1708.04983">LION-tSNE</a> and graph layout
+<p>The list includes papers and preprints available through November
+2026. Coverage of parametric and out-of-sample methods such as <a href="https://arxiv.org/abs/1708.04983">LION-tSNE</a> and graph layout
 methods such as <a href="https://doi.org/10.1111/cgf.13187">tsNET</a> is
 selective. <a href="references.bib">Download the bibliography as
 BibTeX</a>.</p>
@@ -1812,26 +1812,46 @@ geometry of gene expression</span></strong> Y. Zhou and T. O. Sharpee
 Euclidean and hyperbolic distances in gene-expression data and use a
 hyperbolic metric for the t-SNE map. See the <a href="gradients.html#euclidean-output-distances">gradient guide’s
 discussion of output distances</a>.</p>
+<p><span class="citation"><strong><span class="nocase">CO-SNE:
+Dimensionality Reduction and Visualization for Hyperbolic
+Data</span></strong> Y. Guo, H. Guo, and S. X. Yu (2022).
+<em>Proceedings of the IEEE/CVF conference on computer vision and
+pattern recognition</em>, 21–30. <a href="https://openaccess.thecvf.com/content/CVPR2022/html/Guo_CO-SNE_Dimensionality_Reduction_and_Visualization_for_Hyperbolic_Data_CVPR_2022_paper.html">https://openaccess.thecvf.com/content/CVPR2022/html/Guo_CO-SNE_Dimensionality_Reduction_and_Visualization_for_Hyperbolic_Data_CVPR_2022_paper.html</a></span></p>
+<p>CO-SNE takes data already in a Poincaré ball and embeds it in a
+Poincaré disk. A term matching each point’s distance from the origin
+helps keep the root of a hierarchy near the center and its descendants
+farther out.</p>
+<p><span class="citation"><strong><span class="nocase">Accelerating
+Hyperbolic t-SNE</span></strong> M. Skrodzki, H. van Geffen, N. F.
+Chaves-de-Plaza, T. Höllt, E. Eisemann, and K. Hildebrandt (2024).
+<em>IEEE Transactions on Visualization and Computer Graphics</em>,
+30(7), 4403–4415. DOI <a href="https://doi.org/10.1109/tvcg.2024.3364841">10.1109/tvcg.2024.3364841</a></span></p>
+<p>Barnes–Hut t-SNE groups distant points in a quadtree to approximate
+their repulsion. Skrodzki and co-workers show how to do the same
+calculation in a Poincaré disk. The trick is deciding when a whole cell
+of the tree is far enough away in the hyperbolic metric.</p>
 </div>
 <div id="global-t-sne-g-sne" class="section level3">
 <h3>Global t-SNE (g-SNE)</h3>
-<p><span class="citation"><strong><span class="nocase">Using global
-t-SNE to preserve inter-cluster data structure</span></strong> Y. Zhou
-and T. O. Sharpee (2018). bioRxiv. DOI <a href="https://doi.org/10.1101/331611">10.1101/331611</a></span></p>
+<p><span class="citation"><strong><span class="nocase">Using Global
+t-SNE to Preserve Intercluster Data Structure</span></strong> Y. Zhou
+and T. O. Sharpee (2022). <em>Neural Computation</em>, 34(8), 1637–1651.
+DOI <a href="https://doi.org/10.1162/neco_a_01504">10.1162/neco_a_01504</a></span></p>
 <p>Global t-SNE adds a second KL divergence to the usual local one. Its
 input and output weights grow with distance, giving far-apart pairs a
-say in the layout. <a href="gradients.html#g-sne-force-constant">Gradient derivation</a> · <a href="https://github.com/gyrheart/gsne">Code</a>.</p>
+say in the layout. <a href="gradients.html#g-sne-force-constant">Gradient derivation</a> · <a href="https://github.com/gyrheart/gsne">Code</a> · <a href="https://doi.org/10.1101/331611">2018 preprint</a>.</p>
 </div>
 <div id="stochastic-cluster-embedding-sce" class="section level3">
 <h3>Stochastic cluster embedding (SCE)</h3>
-<p><span class="citation"><strong><span>Stochastic Cluster
-Embedding</span></strong> Z. Yang, Y. Chen, D. Sedov, S. Kaski, and J.
-Corander (2021). arXiv. <a href="https://arxiv.org/abs/2108.08003">https://arxiv.org/abs/2108.08003</a></span></p>
+<p><span class="citation"><strong><span class="nocase">Stochastic
+cluster embedding</span></strong> Z. Yang, Y. Chen, D. Sedov, S. Kaski,
+and J. Corander (2023). <em>Statistics and Computing</em>, 33(1), 12.
+DOI <a href="https://doi.org/10.1007/s11222-022-10186-z">10.1007/s11222-022-10186-z</a></span></p>
 <p>Yang and co-workers introduce a scale factor for the low-dimensional
 similarities. Estimating that scale during optimization changes the
 balance of attraction and repulsion and can bring out clusters that
 t-SNE leaves merged. The <a href="gradients.html#sce-force-constant">SCE
-force constant</a> shows where the scale enters the update.</p>
+force constant</a> shows where the scale enters the update. <a href="https://arxiv.org/abs/2108.08003">2021 preprint</a>.</p>
 </div>
 <div id="preserving-density" class="section level3">
 <h3>Preserving density</h3>
@@ -1843,6 +1863,15 @@ visualization</span></strong> A. Narayan, B. Berger, and H. Cho (2021).
 about the same area in a t-SNE map. Den-SNE and densMAP add a term that
 rewards agreement between the log local radii around corresponding
 points in the input and the map.</p>
+<p><span class="citation"><strong><span class="nocase">ScaleMAP:
+Preserving Local Density and Neighborhood Structure in Low-Dimensional
+Embeddings</span></strong> R. Poorna and M. T. Cicerone (2026). arXiv
+preprint. <a href="https://arxiv.org/abs/2605.30597">https://arxiv.org/abs/2605.30597</a></span></p>
+<p>ScaleMAP puts the local scale back into the distance calculation. It
+divides each displacement in the map by the geometric mean of the two
+points’ input neighborhood radii. The same change works in UMAP and
+PaCMAP, so you can compare what happens to density under two different
+sets of forces.</p>
 </div>
 <div id="preserving-larger-scale-structure" class="section level3">
 <h3>Preserving larger-scale structure</h3>
@@ -1911,6 +1940,35 @@ DOI <a href="https://doi.org/10.1007/978-3-319-68474-1_13">10.1007/978-3-319-68
 distances. They also symmetrize the conditional probabilities with a
 geometric mean. With sparse affinities this retains an edge only if each
 endpoint includes the other among its neighbors.</p>
+<p><span class="citation"><strong><span class="nocase">SNEkhorn:
+Dimension Reduction with Symmetric Entropic Affinities</span></strong>
+H. Van Assel, T. Vayer, R. Flamary, and N. Courty (2023). <em>Advances
+in neural information processing systems</em>, 36, 44470–44487. <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/8b54ecd9823fff6d37e61ece8f87e534-Abstract-Conference.html">https://proceedings.neurips.cc/paper_files/paper/2023/hash/8b54ecd9823fff6d37e61ece8f87e534-Abstract-Conference.html</a></span></p>
+<p>Giving every point the same perplexity is easy enough until you
+average the conditional probabilities with their transpose. SNEkhorn
+solves for a symmetric affinity matrix with a lower bound on the entropy
+of each row. Under their assumptions, all but at most one row reach the
+requested perplexity. In their experiments, even that last row
+cooperated.</p>
+<p><span class="citation"><strong><span class="nocase">New guidance for
+using t-SNE: Alternative defaults, hyperparameter selection automation,
+and comparative evaluation</span></strong> R. Gove, L. Cadalzo, N.
+Leiby, J. M. Singer, and A. Zaitzeff (2022). <em>Visual
+Informatics</em>, 6(2), 87–97. DOI <a href="https://doi.org/10.1016/j.visinf.2022.04.003">10.1016/j.visinf.2022.04.003</a></span></p>
+<p>Gove and co-workers run a grid search over perplexity, exaggeration
+and learning rate. Their preferred settings depend in part on whether
+you care about keeping the single nearest neighbor or the ranks of
+neighbors farther down the list. They also try predicting good settings
+from properties of the input graph.</p>
+<p><span class="citation"><strong><span class="nocase">Calibrating
+dimension reduction hyperparameters in the presence of
+noise</span></strong> J. Lin and J. Fukuyama (2024). <em>PLOS
+Computational Biology</em>, 20(9), e1012427. DOI <a href="https://doi.org/10.1371/journal.pcbi.1012427">10.1371/journal.pcbi.1012427</a></span></p>
+<p>Suppose you know which part of a dataset is signal. Should you reward
+a map for faithfully preserving the noise as well? Lin and Fukuyama
+compare settings against the known signal in simulations and estimate
+the signal with PCA in their real-data examples. The neighborhood size
+you prefer can change with the target.</p>
 <div id="intrinsic-dimension" class="section level3">
 <h3>Intrinsic dimension</h3>
 <p><span class="citation"><strong><span class="nocase">On rigorous
@@ -1954,11 +2012,20 @@ kernel. The same paper’s <a href="#heavy-tailed-symmetric-stochastic-neighbor-
 variant</a> changes the kernel too.</p>
 <p><span class="citation"><strong><span>Fast Multiscale Neighbor
 Embedding</span></strong> C. de Bodt, D. Mulders, M. Verleysen, and J.
-A. Lee (2020). <em>IEEE Transactions on Neural Networks and Learning
-Systems</em>, Early access. DOI <a href="https://doi.org/10.1109/tnnls.2020.3042807">10.1109/tnnls.2020.3042807</a></span></p>
+A. Lee (2022). <em>IEEE Transactions on Neural Networks and Learning
+Systems</em>, 33(4), 1546–1560. DOI <a href="https://doi.org/10.1109/tnnls.2020.3042807">10.1109/tnnls.2020.3042807</a></span></p>
 <p>The follow-up combines subsampling at different scales with tree
 approximations. This makes it possible to keep large neighborhoods in
 the calculation as the number of observations grows.</p>
+<p><span class="citation"><strong><span class="nocase">A Spectral
+Decomposition Framework for Multiscale Nonlinear Dimensionality
+Reduction</span></strong> Z. Huang, A. Chatzimparmpas, T. Höllt, and T.
+Fujiwara (2026). arXiv preprint. <a href="https://arxiv.org/abs/2604.02535">https://arxiv.org/abs/2604.02535</a></span></p>
+<p>Another way to fit a map at several scales is to change which
+coordinates the optimizer can use. Here the first coordinates are
+combinations of low-frequency graph Laplacian eigenvectors. Adding
+higher frequencies lets the optimizer move individual neighborhoods. You
+can watch fine detail emerge while keeping the same input graph.</p>
 </div>
 <div id="optimization" class="section level2">
 <h2>Optimization</h2>
@@ -2065,10 +2132,11 @@ visibly separated groups? Their guarantees make those assumptions
 explicit.</p>
 <p><span class="citation"><strong><span class="nocase">Theoretical
 Foundations of t-SNE for Visualizing High-Dimensional Clustered
-Data</span></strong> T. T. Cai and R. Ma (2021). arXiv. <a href="https://arxiv.org/abs/2105.07536v1">https://arxiv.org/abs/2105.07536v1</a></span></p>
+Data</span></strong> T. T. Cai and R. Ma (2022). <em>Journal of Machine
+Learning Research</em>, 23(301), 1–54. <a href="https://www.jmlr.org/papers/v23/21-0524.html">https://www.jmlr.org/papers/v23/21-0524.html</a></span></p>
 <p>Cai and Ma follow the dynamics beyond early exaggeration. In their
 analysis the first stage resembles power iteration on a graph Laplacian,
-followed by a phase in which repulsion drives groups apart.</p>
+followed by a phase in which repulsion drives groups apart. <a href="https://arxiv.org/abs/2105.07536v1">2021 preprint</a>.</p>
 <p><span class="citation"><strong><span class="nocase">Automated
 optimized parameters for T-distributed stochastic neighbor embedding
 improve visualization and analysis of large datasets</span></strong> A.
@@ -2085,18 +2153,28 @@ exaggeration factor. With <span class="math inline">\alpha=12</span>,
 for instance, this exceeds the Barnes–Hut implementation’s usual
 learning rate of 200 once there are more than 2,400 observations. <a href="https://doi.org/10.1101/451690">Preprint</a>.</p>
 <p>For another approach to setting the learning rate, see <a href="#other-fast-t-sne-methods">bigMap</a>.</p>
+<p><span class="citation"><strong><span class="nocase">Improving on
+early exaggeration in t-SNE: Early hierarchization better preserves
+global structure</span></strong> J. A. Lee, E. Couplet, P. H. Lambert,
+P. Merveille, L. Journaux, D. Mulders, C. de Bodt, and M. Verleysen
+(2026). <em>Neurocomputing</em>, 660, 131882. DOI <a href="https://doi.org/10.1016/j.neucom.2025.131882">10.1016/j.neucom.2025.131882</a></span></p>
+<p>Lee and co-workers start t-SNE with four representatives from a
+binary tree. Split each representative into its two children, rescale
+the map and run t-SNE again. By the time every point is present, the
+coarser layouts have already supplied an initialization. On their test
+datasets this preserves more global structure than starting with early
+exaggeration.</p>
 </div>
 <div id="attraction-and-repulsion" class="section level3">
 <h3>Attraction and repulsion</h3>
-<p><span class="citation"><strong><span class="nocase">A Unifying
-Perspective on Neighbor Embeddings along the Attraction-Repulsion
-Spectrum</span></strong> J. N. Böhm, P. Berens, and D. Kobak (2020).
-arXiv. <a href="https://arxiv.org/abs/2007.08902v1">https://arxiv.org/abs/2007.08902v1</a></span></p>
+<p><span class="citation"><strong><span class="nocase">Attraction-Repulsion Spectrum in Neighbor
+Embeddings</span></strong> J. N. Böhm, P. Berens, and D. Kobak (2022).
+<em>Journal of Machine Learning Research</em>, 23(95), 1–32. <a href="https://www.jmlr.org/papers/v23/21-0055.html">https://www.jmlr.org/papers/v23/21-0055.html</a></span></p>
 <p>Böhm, Berens and Kobak vary the strength of attraction throughout
 optimization. Strong attraction produces layouts resembling Laplacian
 eigenmaps. On their examples UMAP falls near moderately exaggerated
 t-SNE along this spectrum. The comparison is based on the layouts
-produced by the two algorithms.</p>
+produced by the two algorithms. <a href="https://arxiv.org/abs/2007.08902v1">2020 preprint</a>.</p>
 <p><span class="citation"><strong><span class="nocase">On UMAP’s True
 Loss Function</span></strong> S. Damrich and F. A. Hamprecht (2021).
 <em><span class="nocase">Advances in Neural Information Processing
@@ -2105,6 +2183,33 @@ Systems</span></em>, 34, 5798–5809. <a href="https://proceedings.neurips.cc/pa
 sampling scheme. Negative sampling greatly reduces the weight of
 repulsion relative to the published all-pairs cross-entropy, which helps
 explain UMAP’s position on the spectrum. <a href="https://arxiv.org/abs/2103.14608">Preprint</a>.</p>
+<p><span class="citation"><strong><span class="nocase">From t-SNE to
+UMAP with Contrastive Learning</span></strong> S. Damrich, J. N. Böhm,
+F. A. Hamprecht, and D. Kobak (2023). <em>International conference on
+learning representations</em>. <a href="https://openreview.net/forum?id=B8a1FcY0vi">https://openreview.net/forum?id=B8a1FcY0vi</a></span></p>
+<p>Damrich and co-workers get from t-SNE to a UMAP-like layout by
+changing how the output similarities are normalized. Noise-contrastive
+estimation can learn the normalization constant. Fix it instead, as
+negative sampling does, and the same data can end up in much tighter
+clusters. <a href="https://openreview.net/pdf?id=B8a1FcY0vi">Paper</a> ·
+<a href="https://github.com/berenslab/contrastive-ne">Code</a>.</p>
+<p><span class="citation"><strong><span class="nocase">ActUp: Analyzing
+and Consolidating tSNE and UMAP</span></strong> A. Draganov, J.
+Jørgensen, K. Scheel, D. Mottin, I. Assent, T. Berry, and C. Aslay
+(2023). <em>Proceedings of the thirty-second international joint
+conference on artificial intelligence</em>, 3651–3658. DOI <a href="https://doi.org/10.24963/ijcai.2023/406">10.24963/ijcai.2023/406</a></span></p>
+<p>ActUp puts the two algorithms in the same implementation so you can
+swap their parts one at a time. In their experiments, normalizing the
+input and output similarities is enough to turn a UMAP-like layout into
+a t-SNE-like one.</p>
+<p><span class="citation"><strong><span class="nocase">On the continuum
+limit of t-SNE for data visualization</span></strong> J. Calder, Z.
+Huang, R. Murray, and A. Pickarski (2026). arXiv preprint. <a href="https://arxiv.org/abs/2604.12041">https://arxiv.org/abs/2604.12041</a></span></p>
+<p>Calder and co-workers study a rescaled t-SNE objective as the number
+of points grows. Under their assumptions, attraction becomes a gradient
+regularization term and repulsion a penalty on crowding in the output
+density. Their one-dimensional example admits a smooth minimizer and, in
+a relaxed sense, infinitely many discontinuous ones.</p>
 </div>
 <div id="spectral-directions" class="section level3">
 <h3>Spectral Directions</h3>
@@ -2175,6 +2280,60 @@ information-loss score computed from the input entropy and the
 contribution to KL divergence. It approaches one as the divergence
 grows. On the authors’ examples it tracks the fraction of neighbors
 retained, particularly at local scales.</p>
+<p><span class="citation"><strong><span class="nocase">Compressibility
+Barriers to Neighborhood-Preserving Data Visualization</span></strong>
+S. Snoeck, N. Bergam, and N. Verma (2026). <em>Algorithmic learning
+theory</em>, Proceedings of machine learning research, 313, 1–30. <a href="https://proceedings.mlr.press/v313/snoeck26a.html">https://proceedings.mlr.press/v313/snoeck26a.html</a></span></p>
+<p>Even if we give up on preserving distances, can a scatterplot recover
+every edge of the input neighborhood graph using a single distance
+threshold? Snoeck and co-workers show that for most graphs, and
+typically for sparse regular graphs too, the number of dimensions needed
+grows with the number of points.</p>
+<p><span class="citation"><strong><span class="nocase">t-SNE Exaggerates
+Clusters, Provably</span></strong> N. Bergam, S. Snoeck, and N. Verma
+(2026). <em>International conference on learning representations</em>.
+<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2f00ecd787b432c1d36f3de9800728eb-Abstract-Conference.html">https://proceedings.iclr.cc/paper_files/paper/2026/hash/2f00ecd787b432c1d36f3de9800728eb-Abstract-Conference.html</a></span></p>
+<p>Can you work backwards from two well-separated islands on a t-SNE map
+to the strength of the clustering in the input? Bergam and co-workers
+construct inputs with different degrees of separation that share a t-SNE
+solution. The gap you see in the plot cannot settle the question.</p>
+</div>
+<div id="how-reliable-is-this-point" class="section level3">
+<h3>How reliable is this point?</h3>
+<p><span class="citation"><strong><span class="nocase">EMBEDR:
+Distinguishing signal from noise in single-cell omics
+data</span></strong> E. M. Johnson, W. Kath, and M. Mani (2022).
+<em>Patterns</em>, 3(3), 100443. DOI <a href="https://doi.org/10.1016/j.patter.2022.100443">10.1016/j.patter.2022.100443</a></span></p>
+<p>EMBEDR scores each cell’s neighborhood in repeated embeddings, then
+does the same after resampling each feature independently. This gives
+each cell its own comparison with chance. In some datasets, different
+parts of the same map favor different perplexities.</p>
+<p><span class="citation"><strong><span class="nocase">Dynamic
+visualization of high-dimensional data</span></strong> E. D. Sun, R. Ma,
+and J. Zou (2023). <em>Nature Computational Science</em>, 3(1), 86–100.
+DOI <a href="https://doi.org/10.1038/s43588-022-00380-4">10.1038/s43588-022-00380-4</a></span></p>
+<p>DynamicViz fits the layout again on bootstrap samples and aligns the
+results so you can watch individual points move. A group that looks
+compact in one run can be surprisingly mobile once you vary which
+observations go into it.</p>
+<p><span class="citation"><strong><span class="nocase">Statistical
+method scDEED for detecting dubious 2D single-cell embeddings and
+optimizing t-SNE and UMAP hyperparameters</span></strong> L. Xia, C.
+Lee, and J. J. Li (2024). <em>Nature Communications</em>, 15(1), 1753.
+DOI <a href="https://doi.org/10.1038/s41467-024-45891-y">10.1038/s41467-024-45891-y</a></span></p>
+<p>scDEED compares each cell’s ordered neighborhoods before and after
+embedding, then repeats the calculation on permuted data. Count the
+cells whose agreement is unusually poor and you have a way to choose
+between two settings that give equally convincing plots.</p>
+<p><span class="citation"><strong><span class="nocase">Assessing and
+improving reliability of neighbor embedding methods: a map-continuity
+perspective</span></strong> Z. Liu, R. Ma, and Y. Zhong (2025).
+<em>Nature Communications</em>, 16(1), 5037. DOI <a href="https://doi.org/10.1038/s41467-025-60434-9">10.1038/s41467-025-60434-9</a></span></p>
+<p>Hold the rest of the map fixed and ask where one point should go.
+Sometimes it has two quite plausible homes. Liu and co-workers also look
+for points where a small change in the input produces a large jump in
+the map. Their diagnostics tell you where to look for either
+problem.</p>
 </div>
 </div>
 <div id="miscellany" class="section level2">
@@ -2234,13 +2393,13 @@ Data</span></strong> D. M. Chan, R. Rao, F. Huang, and J. F. Canny
 Computer Architecture and High Performance Computing
 (SBAC-PAD)</span></em>, 330–338. DOI <a href="https://doi.org/10.1109/cahpc.2018.8645912">10.1109/cahpc.2018.8645912</a></span></p>
 <p>A GPU implementation of Barnes–Hut t-SNE. <a href="https://github.com/CannyLab/tsne-cuda">t-SNE-CUDA code</a>. <a href="https://arxiv.org/abs/1807.11824">Preprint</a>.</p>
-<p><span class="citation"><strong><span class="nocase">openTSNE: a
-modular Python library for t-SNE dimensionality reduction and
-embedding</span></strong> P. G. Poličar, M. Stražar, and B. Zupan
-(2019). bioRxiv. DOI <a href="https://doi.org/10.1101/731877">10.1101/731877</a></span></p>
+<p><span class="citation"><strong><span class="nocase">openTSNE: A
+Modular Python Library for t-SNE Dimensionality Reduction and
+Embedding</span></strong> P. G. Poličar, M. Stražar, and B. Zupan
+(2024). <em>Journal of Statistical Software</em>, 109(3), 1–30. DOI <a href="https://doi.org/10.18637/jss.v109.i03">10.18637/jss.v109.i03</a></span></p>
 <p>The Python library brings together Barnes–Hut and FFT interpolation,
 PCA initialization, multiscale affinities and placement of new points in
-an existing map. <a href="https://github.com/pavlin-policar/openTSNE">openTSNE code</a>.</p>
+an existing map. <a href="https://github.com/pavlin-policar/openTSNE">openTSNE code</a> · <a href="https://doi.org/10.1101/731877">2019 preprint</a>.</p>
 </div>
 <div id="other-fast-t-sne-methods" class="section level3">
 <h3>Other Fast t-SNE Methods</h3>
@@ -2288,6 +2447,15 @@ where <span class="math inline">n</span> is the number of points and
 of the map. That makes the initialization interesting too. Starting in a
 very small cloud would give a very small initial learning rate. Their
 implementation spreads the points over a disk of radius one.</p>
+<p><span class="citation"><strong><span class="nocase">Towards a
+comprehensive visualisation of structure in large scale data
+sets</span></strong> J. Garriga and F. Bartumeus (2024). <em>Machine
+Learning: Science and Technology</em>, 5(3), 030503. DOI <a href="https://doi.org/10.1088/2632-2153/ad6fea">10.1088/2632-2153/ad6fea</a></span></p>
+<p>The follow-up to bigMap asks how large a chunk of the data each
+worker needs to see. The workers run t-SNE briefly on overlapping
+chunks, pool their coordinates and reshuffle the points. On a Sierpiński
+fractal, smaller chunks run faster but lose some of the local
+structure.</p>
 </div>
 </div>
 <div id="divergences" class="section level2">
@@ -2407,11 +2575,20 @@ global structure follows the initialization. <a href="https://doi.org/10.1101/20
 <p><span class="citation"><strong><span class="nocase">Embedding to
 reference t-SNE space addresses batch effects in single-cell
 classification</span></strong> P. G. Poličar, M. Stražar, and B. Zupan
-(2021). <em>Machine Learning</em>, Online publication. DOI <a href="https://doi.org/10.1007/s10994-021-06043-1">10.1007/s10994-021-06043-1</a></span></p>
+(2023). <em>Machine Learning</em>, 112(2), 721–740. DOI <a href="https://doi.org/10.1007/s10994-021-06043-1">10.1007/s10994-021-06043-1</a></span></p>
 <p>Placing new points in a fixed t-SNE map is also discussed in <em>The
 art of using t-SNE for single-cell transcriptomics</em>. Here the
 reference map lets the authors compare samples from different sources
 despite batch effects. <a href="https://doi.org/10.1101/671404">Preprint</a>.</p>
+<p><span class="citation"><strong><span class="nocase">Navigating the
+Effect of Parametrization for Dimensionality Reduction</span></strong>
+H. Huang, Y. Wang, and C. Rudin (2024). <em>Advances in neural
+information processing systems</em>, 37, 12977–13019. <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/178de34a090423c359a0ca2d51a25706-Abstract-Conference.html">https://proceedings.neurips.cc/paper_files/paper/2024/hash/178de34a090423c359a0ca2d51a25706-Abstract-Conference.html</a></span></p>
+<p>A neural network gives you a map for new points, but what does it
+cost in the original layout? Huang and co-workers trace some of the lost
+local detail to pairs that the network fails to push apart.
+ParamRepulsor deliberately picks difficult negative pairs and gives
+nearby ones a stronger push.</p>
 </div>
 <div id="defining-neighbors" class="section level3">
 <h3>Defining Neighbors</h3>
@@ -2423,6 +2600,23 @@ points choose each other. That can split the graph into disconnected
 pieces. Dalmia and Sia use edges from a minimum spanning tree to
 reconnect them before running UMAP. I wonder whether this would also be
 useful for spectral initialization.</p>
+<p><span class="citation"><strong><span class="nocase">Shape-aware
+stochastic neighbor embedding for robust data
+visualisations</span></strong> T. Wängberg, J. Tyrcha, and C.-B. Li
+(2022). <em>BMC Bioinformatics</em>, 23(1), 477. DOI <a href="https://doi.org/10.1186/s12859-022-05028-8">10.1186/s12859-022-05028-8</a></span></p>
+<p>SASNE first calculates biharmonic distances on a neighborhood graph,
+then uses them as input to t-SNE. The authors find that large
+perplexities improve distance-rank preservation in their examples and
+use 90% of the number of points as their default.</p>
+<p><span class="citation"><strong><span class="nocase">Dimension
+Reduction with Locally Adjusted Graphs</span></strong> Y. Wang, Y. Sun,
+H. Huang, and C. Rudin (2025). <em>Proceedings of the AAAI Conference on
+Artificial Intelligence</em>, 39(20), 21357–21365. DOI <a href="https://doi.org/10.1609/aaai.v39i20.35436">10.1609/aaai.v39i20.35436</a></span></p>
+<p>LocalMAP lets the partially fitted map revise the PaCMAP graph. It
+reduces the pull of neighbor pairs that have ended up far apart and
+looks for fresh repulsive pairs among points that ended up close. The
+cluster plots show why it can be worth revisiting even a carefully
+constructed input graph.</p>
 </div>
 <div id="dont-use-t-sne-or-umap-at-all" class="section level3">
 <h3>Interpreting single-cell maps</h3>
@@ -2435,18 +2629,38 @@ Biotechnology</em>, 31(6), 545–552. DOI <a href="https://doi.org/10.1038/nbt.
 <p>viSNE is an early example of using t-SNE on single-cell cytometry
 data. The authors overlay individual marker measurements on the same map
 to see which measurements distinguish nearby cell populations.</p>
-<p><span class="citation"><strong><span class="nocase">The Specious Art
-of Single-Cell Genomics</span></strong> T. Chari, J. Banerjee, and L.
-Pachter (2021). bioRxiv. <a href="https://www.biorxiv.org/content/10.1101/2021.08.25.457696v1">https://www.biorxiv.org/content/10.1101/2021.08.25.457696v1</a></span></p>
-<p>Chari, Banerjee and Pachter ask what can be inferred from a
-two-dimensional single-cell map. Groups equidistant in the input can
-appear unequally separated in the plot. The 2021 preprint also explores
-a semi-supervised autoencoder with a larger output dimension for more
-targeted questions.</p>
+<p><span class="citation"><strong><span class="nocase">The specious art
+of single-cell genomics</span></strong> T. Chari and L. Pachter (2023).
+<em>PLOS Computational Biology</em>, 19(8), e1011288. DOI <a href="https://doi.org/10.1371/journal.pcbi.1011288">10.1371/journal.pcbi.1011288</a></span></p>
+<p>Chari and Pachter fit single-cell data to the outline of an elephant
+and ask which quality measures can tell the elephant from a t-SNE plot.
+The <a href="https://www.biorxiv.org/content/10.1101/2021.08.25.457696v1">2021
+preprint by Chari, Banerjee and Pachter</a> also explores a
+semi-supervised autoencoder with a larger output dimension.</p>
 <p>The preprint prompted a lively discussion. <a href="https://twitter.com/lpachter/status/1431325969411821572">Authors’
 thread</a> · <a href="https://twitter.com/pavlinpolicar/status/1441061149118644226">Pavlin
 Poličar’s response</a> · <a href="https://twitter.com/hippopedoid/status/1437421945956470785">Dmitry
 Kobak’s response</a> and <a href="https://twitter.com/hippopedoid/status/1441029520237158407">follow-up</a>.</p>
+<p><span class="citation"><strong><span class="nocase">The art of seeing
+the elephant in the room: 2D embeddings of single-cell data do make
+sense</span></strong> J. Lause, P. Berens, and D. Kobak (2024). <em>PLOS
+Computational Biology</em>, 20(10), e1012403. DOI <a href="https://doi.org/10.1371/journal.pcbi.1012403">10.1371/journal.pcbi.1012403</a></span></p>
+<p>Lause, Berens and Kobak take the elephant seriously enough to measure
+it again. Pairwise distance correlations give the elephant and the
+ordinary maps similar marks. On neighbor recall and the fraction of 2D
+neighbors of the same cell type, t-SNE and UMAP come out ahead. The
+papers make a useful pair to read with your own evaluation metric in
+mind.</p>
+<p><span class="citation"><strong><span class="nocase">Uncovering smooth
+structures in single-cell data with neighbor embeddings guided by
+predictability-computability-stability</span></strong> R. Ma, X. Li, J.
+Hu, and B. Yu (2026). <em>Patterns</em>, 7(8), 101621. DOI <a href="https://doi.org/10.1016/j.patter.2026.101621">10.1016/j.patter.2026.101621</a></span></p>
+<p>A continuous path of cell states can break into islands at small
+perplexities. NESS compares neighborhoods across embeddings made with
+different random initializations of the same data. It uses their
+agreement to choose a neighborhood size and construct a refined
+embedding. The differentiation examples show what is at stake if you
+want to follow a transition through a map.</p>
 </div>
 <div id="web-pages" class="section level3">
 <h3>Web Pages</h3>
