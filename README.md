@@ -25,9 +25,10 @@ package?sneer
 ?sneer
 ```
 
-Also see the (currently under-construction) 
-[documentation web pages](http://jlmelville.github.io/sneer/) for
-a more detailed explanation.
+The [documentation](https://jlmelville.github.io/sneer/) includes a guide to
+[deriving embedding gradients](https://jlmelville.github.io/sneer/gradients.html)
+and an [annotated bibliography](https://jlmelville.github.io/sneer/references.html)
+on neighbor embedding.
 
 ## Examples
 

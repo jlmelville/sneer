@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text">
+  <info>
+    <title>sneer annotated bibliography</title>
+    <id>https://jlmelville.github.io/sneer/references.csl</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+  </info>
+  <!-- Print each reference where its reading note appears. -->
+  <citation>
+    <layout>
+      <text variable="title" font-weight="bold" suffix=" "/>
+      <names variable="author" suffix=" ">
+        <name initialize-with=". " and="text"/>
+      </names>
+      <date variable="issued" prefix="(" suffix="). "><date-part name="year"/></date>
+      <group delimiter=", " suffix=". ">
+        <text variable="container-title" font-style="italic"/>
+        <text variable="collection-title"/>
+        <text variable="publisher"/>
+        <group>
+          <number variable="edition" form="ordinal"/>
+          <label variable="edition" form="short" prefix=" "/>
+        </group>
+        <group>
+          <text variable="volume"/>
+          <text variable="issue" prefix="(" suffix=")"/>
+        </group>
+        <text variable="number"/>
+        <text variable="page"/>
+        <text variable="note"/>
+      </group>
+      <choose>
+        <if variable="URL"><text variable="URL"/></if>
+        <else><text variable="DOI" prefix="DOI&#160;"/></else>
+      </choose>
+    </layout>
+  </citation>
+</style>
