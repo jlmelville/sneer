@@ -1615,6 +1615,24 @@ Neural Information Processing Systems</span></em>, 15, 913–920. <a href="https
 <p>The book covers the choice of stress function in detail. Hughes and
 Lowe are worth reading alongside it if a least-squares map of apparently
 unstructured data seems to have grown a pattern.</p>
+<p><span class="citation"><strong><span class="nocase">A Global
+Geometric Framework for Nonlinear Dimensionality
+Reduction</span></strong> J. B. Tenenbaum, V. de Silva, and J. C.
+Langford (2000). <em>Science</em>, 290(5500), 2319–2323. DOI <a href="https://doi.org/10.1126/science.290.5500.2319">10.1126/science.290.5500.2319</a></span></p>
+<p>On a Swiss roll, two points on adjacent layers can be close in space
+and far apart along the sheet. Isomap estimates the distance along the
+sheet by finding shortest paths on a neighbor graph, then applies
+classical MDS to those distances. The smallvis experiment takes the same
+shortest-path distances and fits them by minimizing metric stress. <a href="https://jlmelville.github.io/smallvis/package/articles/mmds.html#geodesic-mmds">Geodesic
+MMDS</a>.</p>
+<p><span class="citation"><strong><span class="nocase">Nonlinear
+Dimensionality Reduction by Locally Linear Embedding</span></strong> S.
+T. Roweis and L. K. Saul (2000). <em>Science</em>, 290(5500), 2323–2326.
+DOI <a href="https://doi.org/10.1126/science.290.5500.2323">10.1126/science.290.5500.2323</a></span></p>
+<p>Locally linear embedding (LLE) unrolls the sheet another way. It
+finds weights that reconstruct each point from its neighbors, then looks
+for map coordinates in which those same weights still reconstruct each
+point well.</p>
 </div>
 <div id="non-metric-mds" class="section level3">
 <h3>Non-metric MDS</h3>
@@ -1771,6 +1789,12 @@ and leaves the output weights unnormalized. The <a href="#weighted-symmetric-sto
 paper</a> makes the connection with symmetric SNE explicit. See also the
 <a href="experimental-gradients.html#elastic-embedding">elastic
 embedding gradient</a>.</p>
+<p>The <a href="https://jlmelville.github.io/smallvis/package/articles/tee.html">t-distributed
+elastic embedding experiments</a> use t-SNE’s heavy-tailed output kernel
+and keep EE’s adjustable repulsion strength. Starting with weak
+repulsion and increasing it during the fit shifts the <a href="#attraction-and-repulsion">balance of attraction and repulsion</a>
+much as <a href="#early-exaggeration">early exaggeration</a> does in
+t-SNE.</p>
 </div>
 <div id="largevis" class="section level3">
 <h3>LargeVis</h3>
@@ -2339,6 +2363,17 @@ Drawing, and Proximity Analysis</span></strong> L. Chen and A. Buja
 <p>Chen and Buja’s local continuity meta-criterion starts with the
 fraction of shared neighbors at a given neighborhood size and subtracts
 the overlap expected by chance.</p>
+<p><span class="citation"><strong><span class="nocase">A novel metric
+reveals previously unrecognized distortion in the analysis of scRNA-seq
+data</span></strong> T. Hamilton, B. Sparta, S. Cooley, S. D. Aragones,
+J. C. J. Ray, and E. J. Deeds (2026). bioRxiv, version 8. <a href="https://www.biorxiv.org/content/10.1101/689851v8">https://www.biorxiv.org/content/10.1101/689851v8</a></span></p>
+<p>Which neighborhoods are we asking the map to preserve? Hamilton and
+co-workers compare each cell’s neighbor lists at successive stages of a
+single-cell analysis using Jaccard distance. The neighbors can change
+substantially at the PCA step alone. In the smallvis comparison on
+<code>macosko2015</code>, reducing the data to 100 principal components
+retained only 12% of each cell’s original 15 neighbors on average. <a href="https://jlmelville.github.io/smallvis/package/articles/pacmap.html#overlap-with-exact-nearest-neighbors">Neighborhood
+overlap after PCA</a>.</p>
 <p><span class="citation"><strong><span class="nocase">Quality
 assessment of dimensionality reduction: Rank-based
 criteria</span></strong> J. A. Lee and M. Verleysen (2009).
@@ -2375,6 +2410,20 @@ Clusters, Provably</span></strong> N. Bergam, S. Snoeck, and N. Verma
 to the strength of the clustering in the input? Bergam and co-workers
 construct inputs with different degrees of separation that share a t-SNE
 solution. The gap you see in the plot cannot settle the question.</p>
+</div>
+<div id="pairwise-distances" class="section level3">
+<h3>Pairwise distances</h3>
+<p><span class="citation"><strong><span class="nocase">A Quantitative
+Framework for Evaluating Single-Cell Data Structure Preservation by
+Dimensionality Reduction Techniques</span></strong> C. N. Heiser and K.
+S. Lau (2020). <em>Cell Reports</em>, 31(5), 107576. DOI <a href="https://doi.org/10.1016/j.celrep.2020.107576">10.1016/j.celrep.2020.107576</a></span></p>
+<p>Heiser and Lau use earth mover’s distance to compare the
+distributions of pairwise distances in the input and the map. You could
+shuffle which point gets which map position and the distribution of
+distances would stay the same. On MNIST, with the distance normalization
+used in smallvis, random starting coordinates with a standard deviation
+of 0.0001 gave a smaller earth mover’s distance than the PCA layout. <a href="https://jlmelville.github.io/smallvis/package/articles/pacmap2.html#validation">Smallvis
+validation comparison</a>.</p>
 </div>
 <div id="how-reliable-is-this-group" class="section level3">
 <h3>How reliable is this group?</h3>
@@ -2444,10 +2493,19 @@ problem.</p>
 <h3>Approximating interactions</h3>
 <p>Exact t-SNE has two expensive pairwise calculations. In the input
 space, neighbor search can restrict the attractive interactions to a
-sparse graph. In the map, even distant points contribute repulsion.
-Barnes–Hut groups distant points in a tree so their combined force can
-be approximated in one go.</p>
-<p>For the tree-based algorithm in R, <a href="https://cran.r-project.org/package=Rtsne">Rtsne</a> wraps the C++
+sparse graph. In the map, even distant points contribute repulsion.</p>
+<p><span class="citation"><strong><span class="nocase">Efficient
+k-nearest neighbor graph construction for generic similarity
+measures</span></strong> W. Dong, M. Charikar, and K. Li (2011).
+<em><span class="nocase">20th International Conference on World Wide
+Web</span></em>, 577–586. DOI <a href="https://doi.org/10.1145/1963405.1963487">10.1145/1963405.1963487</a></span></p>
+<p>NN-Descent builds the input graph by testing a simple idea. Two
+points that share a neighbor might also be good neighbors for each
+other. A closer neighbor found in one round supplies candidates for the
+next. Smallvis uses NN-Descent for its <a href="https://jlmelville.github.io/smallvis/package/reference/smallvis.html#arg-nn">approximate
+neighbor search</a>.</p>
+<p>For the repulsion calculation, Barnes–Hut groups distant points in a
+tree so their combined force can be approximated in one go. <a href="https://cran.r-project.org/package=Rtsne">Rtsne</a> wraps the C++
 implementation.</p>
 <p><span class="citation"><strong><span>Barnes-Hut-SNE</span></strong>
 L. van der Maaten (2013). arXiv. <a href="https://arxiv.org/abs/1301.3342">https://arxiv.org/abs/1301.3342</a></span></p>
@@ -2715,6 +2773,25 @@ Representation</span></strong> M. Belkin and P. Niyogi (2003).
 eigenvectors of a neighborhood graph. This is the spectral layout behind
 one common way to initialize UMAP, and a useful point of comparison for
 <a href="#attraction-and-repulsion">exaggerated t-SNE</a>.</p>
+<p><span class="citation"><strong><span class="nocase">Robust non-linear
+dimensionality reduction using successive 1-dimensional Laplacian
+Eigenmaps</span></strong> S. Gerber, T. Tasdizen, and R. Whitaker
+(2007). <em><span class="nocase">24th International Conference on
+Machine Learning</span></em>, 281–288. DOI <a href="https://doi.org/10.1145/1273496.1273532">10.1145/1273496.1273532</a></span></p>
+<p>On a long, narrow strip, the first two nontrivial eigenvectors can
+both describe position along its length. Points across the width can
+then start at the same place in a two-dimensional map. Gerber and
+co-workers call these repeated eigendirections and fit one coordinate at
+a time.</p>
+<p><span class="citation"><strong><span class="nocase">Manifold
+Learning: The Price of Normalization</span></strong> Y. Goldberg, A.
+Zakai, D. Kushnir, and Y. Ritov (2008). <em>Journal of Machine Learning
+Research</em>, 9(63), 1909–1939. <a href="https://www.jmlr.org/papers/v9/goldberg08a.html">https://www.jmlr.org/papers/v9/goldberg08a.html</a></span></p>
+<p>Goldberg and co-workers show how the normalization constraints in
+Laplacian eigenmaps, LLE and related methods can favor such a collapsed
+solution even on a rectangle. The <a href="https://jlmelville.github.io/smallvis/package/articles/spectral.html#repeated-eigendirections-and-other-problems">smallvis
+spectral notes</a> illustrate why two distinct eigenvectors can still
+tell you about only one direction.</p>
 <p><span class="citation"><strong><span class="nocase">Diffusion
 maps</span></strong> R. R. Coifman and S. Lafon (2006). <em>Applied and
 Computational Harmonic Analysis</em>, 21(1), 5–30. DOI <a href="https://doi.org/10.1016/j.acha.2006.04.006">10.1016/j.acha.2006.04.006</a></span></p>
@@ -2799,6 +2876,33 @@ orthogonal to the signal.</p>
 </div>
 <div id="defining-neighbors" class="section level3">
 <h3>Defining Neighbors</h3>
+<p><span class="citation"><strong><span>Self-Tuning Spectral
+Clustering</span></strong> L. Zelnik-Manor and P. Perona (2004).
+<em><span class="nocase">Advances in Neural Information Processing
+Systems</span></em>, 17, 1601–1608. <a href="https://proceedings.neurips.cc/paper/2004/hash/40173ea48d9567f1f393b20c855bb40b-Abstract.html">https://proceedings.neurips.cc/paper/2004/hash/40173ea48d9567f1f393b20c855bb40b-Abstract.html</a></span></p>
+<p>Zelnik-Manor and Perona give each point a local scale, its distance
+to its <span class="math inline">k</span>th neighbor, and divide the
+squared distance between two points by the product of their scales.
+PaCMAP uses this rule to rank candidate neighbors, taking each point’s
+scale from the mean distance to its fourth, fifth and sixth
+neighbors.</p>
+<p><span class="citation"><strong><span class="nocase">Hubs in Space:
+Popular Nearest Neighbors in High-Dimensional Data</span></strong> M.
+Radovanović, A. Nanopoulos, and M. Ivanović (2010). <em>Journal of
+Machine Learning Research</em>, 11(86), 2487–2531. <a href="https://www.jmlr.org/papers/v11/radovanovic10a.html">https://www.jmlr.org/papers/v11/radovanovic10a.html</a></span></p>
+<p>Every point chooses 15 neighbors, but how often does it get chosen?
+Radovanović and co-workers count how many lists each point appears in
+and show why a few points can become hubs in high dimensions. In the
+smallvis experiment on 20 Newsgroups, one document appears in 71% of all
+15-neighbor lists.</p>
+<p><span class="citation"><strong><span class="nocase">Local and Global
+Scaling Reduce Hubs in Space</span></strong> D. Schnitzer, A. Flexer, M.
+Schedl, and G. Widmer (2012). <em>Journal of Machine Learning
+Research</em>, 13(92), 2871–2902. <a href="https://www.jmlr.org/papers/v13/schnitzer12a.html">https://www.jmlr.org/papers/v13/schnitzer12a.html</a></span></p>
+<p>Schnitzer and co-workers test how much local and global distance
+scaling reduce hubness. On 20 Newsgroups, ranking neighbors with
+PaCMAP’s local scaling brings the maximum down to 9%. <a href="https://jlmelville.github.io/smallvis/package/articles/pacmap.html#hubness">Smallvis
+hubness table</a>.</p>
 <p><span class="citation"><strong><span class="nocase">Clustering with
 UMAP: Why and How Connectivity Matters</span></strong> A. Dalmia and S.
 Sia (2021). arXiv. <a href="https://arxiv.org/abs/2108.05525">https://arxiv.org/abs/2108.05525</a></span></p>
