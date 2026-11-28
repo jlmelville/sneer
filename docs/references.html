@@ -1633,6 +1633,25 @@ DOI <a href="https://doi.org/10.1126/science.290.5500.2323">10.1126/science.290
 finds weights that reconstruct each point from its neighbors, then looks
 for map coordinates in which those same weights still reconstruct each
 point well.</p>
+<p><span class="citation"><strong><span class="nocase">2-D Embedding of
+Large and High-dimensional Data with Minimal Memory and Computational
+Time Requirements</span></strong> W. Dzwinel, R. Wcisło, and S. Matwin
+(2019). arXiv. <a href="https://arxiv.org/abs/1902.01108">https://arxiv.org/abs/1902.01108</a></span></p>
+<p>How much distance information does MDS need? IVHD gives each point a
+few nearest neighbors with target distance zero and a few randomly
+chosen points with target distance one. Those pairs supply the forces
+for the layout. Once the graph is built, even the original neighbor
+distances can be discarded.</p>
+<p><span class="citation"><strong><span class="nocase">What Will Happen
+When We Radically Simplify t-SNE and UMAP Visualization Algorithms? Is
+It Worth Doing So?</span></strong> B. Minch, R. Łazarz, and W. Dzwinel
+(2023). <em><span>Computational Science – ICCS 2023</span></em>, <span class="nocase">Lecture Notes in Computer Science</span>, 14074, 238–246.
+DOI <a href="https://doi.org/10.1007/978-3-031-36021-3_23">10.1007/978-3-031-36021-3_23</a></span></p>
+<p>Minch and co-workers strip down t-SNE and UMAP to see how much each
+needs from the input graph. On 7,000 MNIST digits they give every
+neighbor the same weight. With 10 or 20 neighbors per digit, the
+simplified t-SNE gives neighborhood quality curves close to the original
+(Figure 1).</p>
 </div>
 <div id="non-metric-mds" class="section level3">
 <h3>Non-metric MDS</h3>
@@ -1957,6 +1976,15 @@ Machine Learning Research</em>, 22(201), 1–73. <a href="https://www.jmlr.org/p
 uses three kinds of pairs in its own method. Mid-near pairs have their
 greatest influence early on, when moving whole neighborhoods relative to
 one another is still relatively easy.</p>
+<p><span class="citation"><strong><span class="nocase">UMATO: Bridging
+Local and Global Structures for Reliable Visual Analytics With
+Dimensionality Reduction</span></strong> H. Jeon, K. Ko, S. Lee, J.
+Hyun, T. Yang, G. Go, J. Jo, and J. Seo (2025). <em>IEEE Transactions on
+Visualization and Computer Graphics</em>, 31(12), 10503–10520. DOI <a href="https://doi.org/10.1109/TVCG.2025.3602735">10.1109/TVCG.2025.3602735</a></span></p>
+<p>UMATO lays out a small set of hubs first, then uses them as anchors
+while fitting local neighborhoods. How many hubs should get a say in
+that first layout? In the authors’ experiments, local neighborhood
+scores favor fewer hubs than the measures of global structure do.</p>
 <p><span class="citation"><strong><span class="nocase">Visualizing
 structure and transitions in high-dimensional biological
 data</span></strong> K. R. Moon, D. van Dijk, Z. Wang, S. Gigante, D. B.
@@ -2086,6 +2114,17 @@ Ghahramani (2005). Online note. <a href="https://www.inference.org.uk/mackay/dim
 Ghahramani pool the local estimates by averaging their reciprocals and
 then inverting. Their example on a five-dimensional manifold shows how
 much that order of operations matters with few neighbors.</p>
+<p><span class="citation"><strong><span class="nocase">SpaceMAP:
+Visualizing High-Dimensional Data by Space Expansion</span></strong> X.
+Zu and Q. Tao (2022). <em><span class="nocase">39th International
+Conference on Machine Learning</span></em>, <span class="nocase">Proceedings of Machine Learning Research</span>, 162,
+27707–27723. <a href="https://proceedings.mlr.press/v162/zu22a.html">https://proceedings.mlr.press/v162/zu22a.html</a></span></p>
+<p>SpaceMAP uses the dimension estimates above to decide what a distance
+means. Two neighborhoods with the same radius can contain very different
+numbers of points. Zu and Tao use the ratio of local to global intrinsic
+dimension to transform distances in the near neighborhood. The global
+estimate also sets how quickly similarities fall off with distance in
+the map.</p>
 </div>
 </div>
 <div id="multiscale-embedding" class="section level2">
@@ -2304,6 +2343,14 @@ conference on artificial intelligence</em>, 3651–3658. DOI <a href="https://d
 swap their parts one at a time. In their experiments, normalizing the
 input and output similarities is enough to turn a UMAP-like layout into
 a t-SNE-like one.</p>
+<p><span class="citation"><strong><span class="nocase">The Shape of
+Attraction in UMAP: Exploring the Embedding Forces in Dimensionality
+Reduction</span></strong> M. T. Islam and J. W. Fleischer (2026).
+<em>Transactions on Machine Learning Research</em>. <a href="https://openreview.net/forum?id=fdPNhqav5G">https://openreview.net/forum?id=fdPNhqav5G</a></span></p>
+<p>An attractive UMAP update can leave two points farther apart. If the
+points are close and the step is large enough, they move past each
+other. Islam and Fleischer work out when this happens and show how
+reducing the learning rate changes which pairs move closer together.</p>
 <p><span class="citation"><strong><span class="nocase">On the continuum
 limit of t-SNE for data visualization</span></strong> J. Calder, Z.
 Huang, R. Murray, and A. Pickarski (2026). arXiv preprint. <a href="https://arxiv.org/abs/2604.12041">https://arxiv.org/abs/2604.12041</a></span></p>
@@ -2374,6 +2421,17 @@ substantially at the PCA step alone. In the smallvis comparison on
 <code>macosko2015</code>, reducing the data to 100 principal components
 retained only 12% of each cell’s original 15 neighbors on average. <a href="https://jlmelville.github.io/smallvis/package/articles/pacmap.html#overlap-with-exact-nearest-neighbors">Neighborhood
 overlap after PCA</a>.</p>
+<p><span class="citation"><strong><span class="nocase">Towards a
+comprehensive evaluation of dimension reduction methods for
+transcriptomic data visualization</span></strong> H. Huang, Y. Wang, C.
+Rudin, and E. P. Browne (2022). <em>Communications Biology</em>, 5, 719.
+DOI <a href="https://doi.org/10.1038/s42003-022-03628-x">10.1038/s42003-022-03628-x</a></span></p>
+<p>Huang and co-workers compare six methods on transcriptomic data.
+Alongside neighborhood scores they ask whether the map preserves the
+distance ordering of randomly chosen triplets. PaCMAP does well on both
+kinds of measure in their comparisons. They also vary the preprocessing
+to see how much of each result depends on the data handed to the
+embedding method.</p>
 <p><span class="citation"><strong><span class="nocase">Quality
 assessment of dimensionality reduction: Rank-based
 criteria</span></strong> J. A. Lee and M. Verleysen (2009).
@@ -2688,6 +2746,16 @@ structure.</p>
 <h2>Costs and divergences</h2>
 <p>The <a href="#weighted-symmetric-stochastic-neighbor-embedding-ws-sne">ws-SNE
 paper</a> also discusses equivalences between divergences.</p>
+<p><span class="citation"><strong><span>Minimum-Distortion
+Embedding</span></strong> A. Agrawal, A. Ali, and S. Boyd (2021).
+<em>Foundations and Trends in Machine Learning</em>, 14(3), 211–378.
+DOI <a href="https://doi.org/10.1561/2200000090">10.1561/2200000090</a></span></p>
+<p>Agrawal, Ali and Boyd describe an embedding by specifying which pairs
+to score, a penalty for each pair’s distance on the map, and constraints
+on the coordinates. For instance, minimizing squared distances along
+graph edges would let every point collapse to the same spot. Requiring
+centered coordinates with unit covariance gives a spectral
+embedding.</p>
 <p><span class="citation"><strong><span class="nocase">Families of
 Alpha- Beta- and Gamma- Divergences: Flexible and Robust Measures of
 Similarities</span></strong> A. Cichocki and S. Amari (2010).
@@ -2902,7 +2970,11 @@ Research</em>, 13(92), 2871–2902. <a href="https://www.jmlr.org/papers/v13/sch
 <p>Schnitzer and co-workers test how much local and global distance
 scaling reduce hubness. On 20 Newsgroups, ranking neighbors with
 PaCMAP’s local scaling brings the maximum down to 9%. <a href="https://jlmelville.github.io/smallvis/package/articles/pacmap.html#hubness">Smallvis
-hubness table</a>.</p>
+hubness table</a>. <a href="https://jlmelville.github.io/drnb/articles/do-hubs-hurt.html">Do
+Hubs Hurt?</a> tries a related experiment on <code>macosko2015</code>.
+Choosing neighbors after PCA and then measuring their distances in the
+original space was enough to recover the appearance of the map made with
+PCA.</p>
 <p><span class="citation"><strong><span class="nocase">Clustering with
 UMAP: Why and How Connectivity Matters</span></strong> A. Dalmia and S.
 Sia (2021). arXiv. <a href="https://arxiv.org/abs/2108.05525">https://arxiv.org/abs/2108.05525</a></span></p>
@@ -2919,6 +2991,15 @@ visualisations</span></strong> T. Wängberg, J. Tyrcha, and C.-B. Li
 then uses them as input to t-SNE. The authors find that large
 perplexities improve distance-rank preservation in their examples and
 use 90% of the number of points as their default.</p>
+<p><span class="citation"><strong><span class="nocase">TopoMetry
+systematically learns and evaluates the latent geometry of single-cell
+data</span></strong> D. Sidarta-Oliveira, A. I. Domingos, and L. A.
+Velloso (2026). <em>eLife</em>, 13, RP100361. DOI <a href="https://doi.org/10.7554/eLife.100361">10.7554/eLife.100361</a></span></p>
+<p>TopoMetry chooses neighbors twice. The first graph supplies spectral
+coordinates for the cells. The authors then find neighbors in those
+coordinates and use the new graph to lay out the map. That intermediate
+space can have many more than two dimensions, so a cell can change
+neighbors before the two-dimensional layout even begins.</p>
 <p><span class="citation"><strong><span class="nocase">Dimension
 Reduction with Locally Adjusted Graphs</span></strong> Y. Wang, Y. Sun,
 H. Huang, and C. Rudin (2025). <em>Proceedings of the AAAI Conference on

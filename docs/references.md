@@ -82,6 +82,19 @@ Locally linear embedding (LLE) unrolls the sheet another way. It finds weights t
 each point from its neighbors, then looks for map coordinates in which those same weights still
 reconstruct each point well.
 
+[@dzwinel2019]
+
+How much distance information does MDS need? IVHD gives each point a few nearest neighbors with
+target distance zero and a few randomly chosen points with target distance one. Those pairs
+supply the forces for the layout. Once the graph is built, even the original neighbor distances
+can be discarded.
+
+[@minch2023]
+
+Minch and co-workers strip down t-SNE and UMAP to see how much each needs from the input graph.
+On 7,000 MNIST digits they give every neighbor the same weight. With 10 or 20 neighbors per
+digit, the simplified t-SNE gives neighborhood quality curves close to the original (Figure 1).
+
 ### Non-metric MDS
 
 [@kruskal1964]
@@ -317,6 +330,12 @@ The PaCMAP paper compares the forces in t-SNE, UMAP and TriMap, then uses three 
 its own method. Mid-near pairs have their greatest influence early on, when moving whole
 neighborhoods relative to one another is still relatively easy.
 
+[@jeon2025]
+
+UMATO lays out a small set of hubs first, then uses them as anchors while fitting local
+neighborhoods. How many hubs should get a say in that first layout? In the authors’ experiments,
+local neighborhood scores favor fewer hubs than the measures of global structure do.
+
 [@moon2019]
 
 PHATE builds a diffusion process on the neighbor graph before applying multidimensional scaling to
@@ -409,6 +428,13 @@ neighbor list.
 Suppose you want a single dimension for the whole dataset. MacKay and Ghahramani pool the
 local estimates by averaging their reciprocals and then inverting. Their example on a
 five-dimensional manifold shows how much that order of operations matters with few neighbors.
+
+[@zu2022]
+
+SpaceMAP uses the dimension estimates above to decide what a distance means. Two neighborhoods
+with the same radius can contain very different numbers of points. Zu and Tao use the ratio of
+local to global intrinsic dimension to transform distances in the near neighborhood. The global
+estimate also sets how quickly similarities fall off with distance in the map.
 
 ## Multiscale Embedding
 
@@ -568,6 +594,12 @@ ActUp puts the two algorithms in the same implementation so you can swap their p
 time. In their experiments, normalizing the input and output similarities is enough to turn a
 UMAP-like layout into a t-SNE-like one.
 
+[@islam2026]
+
+An attractive UMAP update can leave two points farther apart. If the points are close and the
+step is large enough, they move past each other. Islam and Fleischer work out when this happens
+and show how reducing the learning rate changes which pairs move closer together.
+
 [@calder2026]
 
 Calder and co-workers study a rescaled t-SNE objective as the number of points grows. Under
@@ -617,6 +649,13 @@ The neighbors can change substantially at the PCA step alone. In the smallvis co
 `macosko2015`, reducing the data to 100 principal components retained only 12% of each cell’s
 original 15 neighbors on average.
 [Neighborhood overlap after PCA](https://jlmelville.github.io/smallvis/package/articles/pacmap.html#overlap-with-exact-nearest-neighbors).
+
+[@huang2022]
+
+Huang and co-workers compare six methods on transcriptomic data. Alongside neighborhood scores
+they ask whether the map preserves the distance ordering of randomly chosen triplets. PaCMAP
+does well on both kinds of measure in their comparisons. They also vary the preprocessing to see
+how much of each result depends on the data handed to the embedding method.
 
 [@lee2009]
 
@@ -850,6 +889,13 @@ On a Sierpiński fractal, smaller chunks run faster but lose some of the local s
 The [ws-SNE paper](#weighted-symmetric-stochastic-neighbor-embedding-ws-sne) also discusses
 equivalences between divergences.
 
+[@agrawal2021]
+
+Agrawal, Ali and Boyd describe an embedding by specifying which pairs to score, a penalty for
+each pair’s distance on the map, and constraints on the coordinates. For instance, minimizing
+squared distances along graph edges would let every point collapse to the same spot. Requiring
+centered coordinates with unit covariance gives a spectral embedding.
+
 [@cichocki2010]
 
 Cichocki and Amari relate several families of divergences. The next paper combines the alpha and
@@ -1011,6 +1057,9 @@ dimensions. In the smallvis experiment on 20 Newsgroups, one document appears in
 Schnitzer and co-workers test how much local and global distance scaling reduce hubness. On
 20 Newsgroups, ranking neighbors with PaCMAP’s local scaling brings the maximum down to 9%.
 [Smallvis hubness table](https://jlmelville.github.io/smallvis/package/articles/pacmap.html#hubness).
+[Do Hubs Hurt?](https://jlmelville.github.io/drnb/articles/do-hubs-hurt.html) tries a related
+experiment on `macosko2015`. Choosing neighbors after PCA and then measuring their distances in
+the original space was enough to recover the appearance of the map made with PCA.
 
 [@dalmia2021]
 
@@ -1024,6 +1073,13 @@ initialization.
 SASNE first calculates biharmonic distances on a neighborhood graph, then uses them as input
 to t-SNE. The authors find that large perplexities improve distance-rank preservation in their
 examples and use 90% of the number of points as their default.
+
+[@sidartaoliveira2026]
+
+TopoMetry chooses neighbors twice. The first graph supplies spectral coordinates for the cells.
+The authors then find neighbors in those coordinates and use the new graph to lay out the map.
+That intermediate space can have many more than two dimensions, so a cell can change neighbors
+before the two-dimensional layout even begins.
 
 [@wang2025]
 
