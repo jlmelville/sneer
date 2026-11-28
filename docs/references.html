@@ -1939,6 +1939,16 @@ visualization</span></strong> A. Narayan, B. Berger, and H. Cho (2021).
 about the same area in a t-SNE map. Den-SNE and densMAP add a term that
 rewards agreement between the log local radii around corresponding
 points in the input and the map.</p>
+<p><span class="citation"><strong><span class="nocase">Leopold:
+Lightweight Estimate of Preservation of Local Density</span></strong> J.
+Melville (2022). uwot article. <a href="https://jlmelville.github.io/uwot/articles/leopold.html">https://jlmelville.github.io/uwot/articles/leopold.html</a></span></p>
+<p>A little shameless self-promotion here. I wrote LEOPOLD as a
+lightweight approximation to densMAP for <code>uwot</code>. It uses both
+points’ input neighborhood radii to scale their distance in UMAP’s
+output kernel. For the same similarity, two points from dense
+neighborhoods can then sit closer together on the map. The <a href="https://jlmelville.github.io/drnb/articles/leopold.html">drnb
+experiments</a> show what happens as you turn up <code>dens_scale</code>
+on MNIST and on two clusters surrounded by noise.</p>
 <p><span class="citation"><strong><span class="nocase">ScaleMAP:
 Preserving Local Density and Neighborhood Structure in Low-Dimensional
 Embeddings</span></strong> R. Poorna and M. T. Cicerone (2026). arXiv

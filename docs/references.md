@@ -302,6 +302,15 @@ Two point clouds can have quite different densities and still occupy about the s
 t-SNE map. Den-SNE and densMAP add a term that rewards agreement between the log local radii
 around corresponding points in the input and the map.
 
+[@melville2022-leopold]
+
+A little shameless self-promotion here. I wrote LEOPOLD as a lightweight approximation to
+densMAP for `uwot`. It uses both points’ input neighborhood radii to scale their distance in
+UMAP’s output kernel. For the same similarity, two points from dense neighborhoods can then
+sit closer together on the map. The
+[drnb experiments](https://jlmelville.github.io/drnb/articles/leopold.html)
+show what happens as you turn up `dens_scale` on MNIST and on two clusters surrounded by noise.
+
 [@poorna2026]
 
 ScaleMAP puts the local scale back into the distance calculation. It divides each displacement
