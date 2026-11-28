@@ -1541,7 +1541,7 @@ border-radius: 0px;
 
 
 <h1 class="title toc-ignore">Neighbor embedding bibliography</h1>
-<h3 class="subtitle">An annotated reading list, 1969–2026</h3>
+<h3 class="subtitle">An annotated reading list, 1964–2026</h3>
 
 </div>
 
@@ -1571,6 +1571,17 @@ Postma, and H. J. van den Herik (2009). Tilburg University, TiCC TR
 <p>A tour of the methods that SNE and t-SNE were compared with,
 including a particularly useful discussion of how those methods behave
 on artificial and real data.</p>
+<p><span class="citation"><strong><span class="nocase">Low-dimensional
+embeddings of high-dimensional data</span></strong> C. de Bodt, A.
+Diaz-Papkovich, M. Bleher, K. Bunte, C. Coupette, S. Damrich, E. Fita
+Sanmartin, F. A. Hamprecht, E.-Á. Horvát, D. Kohli, S. Krishnaswamy, J.
+A. Lee, B. P. F. Lelieveldt, L. McInnes, I. T. Nabney, M. Noichl, P. G.
+Poličar, B. Rieck, G. Wolf, G. Mishne, and D. Kobak (2025). arXiv. <a href="https://arxiv.org/abs/2508.15929">https://arxiv.org/abs/2508.15929</a></span></p>
+<p>The newer review gives several methods the same data to work on.
+Figure 6 is a good place to start. With 3,450 human genotypes to
+arrange, which features of the map survive a change from PCA to t-SNE or
+UMAP? The <a href="#non-metric-mds">non-metric MDS paper</a> returns to
+these same data.</p>
 <p><span class="citation"><strong><span class="nocase">Robust mixture
 modelling using the t distribution</span></strong> D. Peel and G. J.
 McLachlan (2000). <em>Statistics and Computing</em>, 10(4), 339–348.
@@ -1604,6 +1615,28 @@ Neural Information Processing Systems</span></em>, 15, 913–920. <a href="https
 <p>The book covers the choice of stress function in detail. Hughes and
 Lowe are worth reading alongside it if a least-squares map of apparently
 unstructured data seems to have grown a pattern.</p>
+</div>
+<div id="non-metric-mds" class="section level3">
+<h3>Non-metric MDS</h3>
+<p><span class="citation"><strong><span class="nocase">Multidimensional
+Scaling by Optimizing Goodness of Fit to a Nonmetric
+Hypothesis</span></strong> J. B. Kruskal (1964). <em>Psychometrika</em>,
+29(1), 1–27. DOI <a href="https://doi.org/10.1007/BF02289565">10.1007/BF02289565</a></span></p>
+<p>Suppose you trust the order of the dissimilarities but have no
+particular faith in their sizes. Kruskal fits a monotone transformation
+of the dissimilarities and measures how closely the map distances follow
+those fitted targets. Stress measures how much of a mismatch is
+left.</p>
+<p><span class="citation"><strong><span class="nocase">Stochastic
+non-metric MDS for noisy high-dimensional data</span></strong> S.
+Damrich and D. Kobak (2026). arXiv. <a href="https://arxiv.org/abs/2611.28985">https://arxiv.org/abs/2611.28985</a></span></p>
+<p>Hughes and Lowe got a ring from noise by fitting squared distances.
+Damrich and Kobak ask what happens when high-dimensional noise makes
+ordinary distances nearly equal. Their order can still carry useful
+information. To fit non-metric MDS on larger datasets, the authors
+estimate the monotone transformation on the first mini-batch of each
+epoch and reuse it for the rest. On the human genotypes, triplet
+accuracy goes from 0.86 with metric MDS to 0.96 with non-metric MDS.</p>
 </div>
 <div id="sammon-mapping" class="section level3">
 <h3>Sammon Mapping</h3>
@@ -1910,6 +1943,25 @@ Biotechnology</em>, 37(12), 1482–1492. DOI <a href="https://doi.org/10.1038/s
 applying multidimensional scaling to distances between diffusion
 potentials. Its branching examples are a useful comparison if the
 feature you hope to see is a transition between groups.</p>
+<p><span class="citation"><strong><span class="nocase">SQuadMDS: A lean
+Stochastic Quartet MDS improving global structure preservation in
+neighbor embedding like t-SNE and UMAP</span></strong> P. Lambert, C. de
+Bodt, M. Verleysen, and J. A. Lee (2022). <em>Neurocomputing</em>, 503,
+17–27. DOI <a href="https://doi.org/10.1016/j.neucom.2022.06.108">10.1016/j.neucom.2022.06.108</a></span></p>
+<p>Four points give you six distances. SQuadMDS normalizes these
+distances by their sum, separately in the input and the map, and tries
+to match the resulting proportions. Reshuffling the quartets gives each
+point a succession of different partners. The hybrid adds the quartet
+gradient to t-SNE’s to give distant groups a say in where they end
+up.</p>
+<p><span class="citation"><strong><span class="nocase">DREAMS:
+Preserving both Local and Global Structure in Dimensionality
+Reduction</span></strong> N. Kury, D. Kobak, and S. Damrich (2026).
+<em>Transactions on Machine Learning Research</em>. <a href="https://openreview.net/forum?id=xpGu3Sichc">https://openreview.net/forum?id=xpGu3Sichc</a></span></p>
+<p>What if t-SNE had to remember its PCA initialization? DREAMS adds a
+penalty for moving away from a scaled PCA layout throughout
+optimization. You can vary the penalty to explore the trade-off between
+local neighborhoods and the larger PCA arrangement. Compare this with <a href="#initialization">changing just the starting coordinates</a>.</p>
 </div>
 </div>
 <div id="perplexity" class="section level2">
@@ -2324,6 +2376,30 @@ to the strength of the clustering in the input? Bergam and co-workers
 construct inputs with different degrees of separation that share a t-SNE
 solution. The gap you see in the plot cannot settle the question.</p>
 </div>
+<div id="how-reliable-is-this-group" class="section level3">
+<h3>How reliable is this group?</h3>
+<p><span class="citation"><strong><span class="nocase">Measuring and
+Explaining the Inter-Cluster Reliability of Multidimensional
+Projections</span></strong> H. Jeon, H.-K. Ko, J. Jo, Y. Kim, and J. Seo
+(2022). <em>IEEE Transactions on Visualization and Computer
+Graphics</em>, 28(1), 551–561. DOI <a href="https://doi.org/10.1109/TVCG.2021.3114833">10.1109/TVCG.2021.3114833</a></span></p>
+<p>Pick a group on the map and look for its members in the input. Are
+they still together? Steadiness measures this direction of the
+comparison. Cohesiveness starts with a group in the input and asks
+whether its members stay together on the map. The authors repeatedly
+sample groups to measure both kinds of distortion and use the results to
+locate apparent merges and splits on the map.</p>
+<p><span class="citation"><strong><span class="nocase">Classes are not
+Clusters: Improving Label-based Evaluation of Dimensionality
+Reduction</span></strong> H. Jeon, Y.-H. Kuo, M. Aupetit, K.-L. Ma, and
+J. Seo (2024). <em>IEEE Transactions on Visualization and Computer
+Graphics</em>, 30(1), 781–791. DOI <a href="https://doi.org/10.1109/TVCG.2023.3327187">10.1109/TVCG.2023.3327187</a></span></p>
+<p>A map gets full marks for separating two classes by color. Did the
+classes separate that neatly in the input? Label-Trustworthiness and
+Label-Continuity compare how well labels form clusters in both spaces,
+so a map can lose credit for pulling apart classes that originally
+overlapped. A good question to bring to the <a href="#dont-use-t-sne-or-umap-at-all">single-cell examples</a>.</p>
+</div>
 <div id="how-reliable-is-this-point" class="section level3">
 <h3>How reliable is this point?</h3>
 <p><span class="citation"><strong><span class="nocase">EMBEDR:
@@ -2708,6 +2784,19 @@ local detail to pairs that the network fails to push apart.
 ParamRepulsor deliberately picks difficult negative pairs and gives
 nearby ones a stronger push.</p>
 </div>
+<div id="mapping-batches-together" class="section level3">
+<h3>Mapping batches together</h3>
+<p><span class="citation"><strong><span class="nocase">Optimal Transport
+Meets t-SNE: Integrated Visualization without Batch Effects in
+OT-tSNE</span></strong> A. Akhmetova, E. Eichhorn, B. Landa, D. Kobak,
+and S. Damrich (2026). arXiv. <a href="https://arxiv.org/abs/2611.32402">https://arxiv.org/abs/2611.32402</a></span></p>
+<p>Two batches of cells can measure the same biological variation and
+still make poor neighbors for one another. OT-tSNE uses entropic optimal
+transport to distribute the cross-batch affinity across both samples
+before fitting a joint map. The synthetic examples show how
+nearest-neighbor matching can go wrong even when the batch effect is
+orthogonal to the signal.</p>
+</div>
 <div id="defining-neighbors" class="section level3">
 <h3>Defining Neighbors</h3>
 <p><span class="citation"><strong><span class="nocase">Clustering with
@@ -2779,6 +2868,28 @@ different random initializations of the same data. It uses their
 agreement to choose a neighborhood size and construct a refined
 embedding. The differentiation examples show what is at stake if you
 want to follow a transition through a map.</p>
+</div>
+<div id="mapping-a-literature" class="section level3">
+<h3>Mapping a literature</h3>
+<p><span class="citation"><strong><span class="nocase">Two-dimensional
+visualization of large document libraries using t-SNE</span></strong> R.
+González-Márquez, P. Berens, and D. Kobak (2022). <em><span class="nocase">Proceedings of Topological, Algebraic, and Geometric
+Learning Workshops 2022</span></em>, <span class="nocase">Proceedings of
+Machine Learning Research</span>, 196, 133–141. <a href="https://proceedings.mlr.press/v196/gonzalez-marquez22a.html">https://proceedings.mlr.press/v196/gonzalez-marquez22a.html</a></span></p>
+<p>How many of an abstract’s nearest neighbors survive the trip from
+words to a point on a map? The authors follow 19 million biomedical
+papers through TF-IDF, truncated SVD and t-SNE. The map picks out
+recognizable fields even after many individual papers have lost their
+neighbors.</p>
+<p><span class="citation"><strong><span class="nocase">The landscape of
+biomedical research</span></strong> R. González-Márquez, L. Schmidt, B.
+M. Schmidt, P. Berens, and D. Kobak (2024). <em>Patterns</em>, 5(6),
+100968. DOI <a href="https://doi.org/10.1016/j.patter.2024.100968">10.1016/j.patter.2024.100968</a></span></p>
+<p>The follow-up embeds 21 million abstracts with PubMedBERT and t-SNE.
+On the <a href="https://static.nomic.ai/pubmed.html">interactive map</a>
+you can search for a paper you know and see which field you land in. The
+paper follows the growth of COVID-19 research across specialties, so you
+can see what a publication date adds to a map built from words.</p>
 </div>
 <div id="web-pages" class="section level3">
 <h3>Web Pages</h3>

@@ -1,6 +1,6 @@
 ---
 title: "Neighbor embedding bibliography"
-subtitle: "An annotated reading list, 1969–2026"
+subtitle: "An annotated reading list, 1964–2026"
 bibliography: references.bib
 csl: references.csl
 suppress-bibliography: true
@@ -40,6 +40,12 @@ normalization, the shape of the output space, or the information you ask the map
 A tour of the methods that SNE and t-SNE were compared with, including a particularly useful
 discussion of how those methods behave on artificial and real data.
 
+[@debodt2025]
+
+The newer review gives several methods the same data to work on. Figure 6 is a good place to
+start. With 3,450 human genotypes to arrange, which features of the map survive a change from
+PCA to t-SNE or UMAP? The [non-metric MDS paper](#non-metric-mds) returns to these same data.
+
 [@peel2000]
 
 [@deridder2003]
@@ -61,6 +67,22 @@ Surveys the SNE family and draws connections with generative and probabilistic m
 
 The book covers the choice of stress function in detail. Hughes and Lowe are worth reading
 alongside it if a least-squares map of apparently unstructured data seems to have grown a pattern.
+
+### Non-metric MDS
+
+[@kruskal1964]
+
+Suppose you trust the order of the dissimilarities but have no particular faith in their sizes.
+Kruskal fits a monotone transformation of the dissimilarities and measures how closely the map
+distances follow those fitted targets. Stress measures how much of a mismatch is left.
+
+[@damrich2026]
+
+Hughes and Lowe got a ring from noise by fitting squared distances. Damrich and Kobak ask what
+happens when high-dimensional noise makes ordinary distances nearly equal. Their order can still
+carry useful information. To fit non-metric MDS on larger datasets, the authors estimate the
+monotone transformation on the first mini-batch of each epoch and reuse it for the rest. On the
+human genotypes, triplet accuracy goes from 0.86 with metric MDS to 0.96 with non-metric MDS.
 
 ### Sammon Mapping
 
@@ -280,6 +302,20 @@ neighborhoods relative to one another is still relatively easy.
 PHATE builds a diffusion process on the neighbor graph before applying multidimensional scaling to
 distances between diffusion potentials. Its branching examples are a useful comparison if the
 feature you hope to see is a transition between groups.
+
+[@lambert2022]
+
+Four points give you six distances. SQuadMDS normalizes these distances by their sum, separately
+in the input and the map, and tries to match the resulting proportions. Reshuffling the quartets
+gives each point a succession of different partners. The hybrid adds the quartet gradient to
+t-SNE's to give distant groups a say in where they end up.
+
+[@kury2026]
+
+What if t-SNE had to remember its PCA initialization? DREAMS adds a penalty for moving away
+from a scaled PCA layout throughout optimization. You can vary the penalty to explore the
+trade-off between local neighborhoods and the larger PCA arrangement. Compare this with
+[changing just the starting coordinates](#initialization).
 
 ## Perplexity
 
@@ -581,6 +617,23 @@ Can you work backwards from two well-separated islands on a t-SNE map to the str
 clustering in the input? Bergam and co-workers construct inputs with different degrees of
 separation that share a t-SNE solution. The gap you see in the plot cannot settle the question.
 
+### How reliable is this group?
+
+[@jeon2022]
+
+Pick a group on the map and look for its members in the input. Are they still together?
+Steadiness measures this direction of the comparison. Cohesiveness starts with a group in the
+input and asks whether its members stay together on the map. The authors repeatedly sample
+groups to measure both kinds of distortion and use the results to locate apparent merges and
+splits on the map.
+
+[@jeon2024]
+
+A map gets full marks for separating two classes by color. Did the classes separate that neatly
+in the input? Label-Trustworthiness and Label-Continuity compare how well labels form clusters
+in both spaces, so a map can lose credit for pulling apart classes that originally overlapped. A good
+question to bring to the [single-cell examples](#dont-use-t-sne-or-umap-at-all).
+
 ### How reliable is this point?
 
 [@johnson2022]
@@ -868,6 +921,15 @@ Huang and co-workers trace some of the lost local detail to pairs that the netwo
 push apart. ParamRepulsor deliberately picks difficult negative pairs and gives nearby ones a
 stronger push.
 
+### Mapping batches together
+
+[@akhmetova2026]
+
+Two batches of cells can measure the same biological variation and still make poor neighbors
+for one another. OT-tSNE uses entropic optimal transport to distribute the cross-batch affinity
+across both samples before fitting a joint map. The synthetic examples show how nearest-neighbor
+matching can go wrong even when the batch effect is orthogonal to the signal.
+
 ### Defining Neighbors
 
 [@dalmia2021]
@@ -924,6 +986,21 @@ A continuous path of cell states can break into islands at small perplexities. N
 neighborhoods across embeddings made with different random initializations of the same data.
 It uses their agreement to choose a neighborhood size and construct a refined embedding. The
 differentiation examples show what is at stake if you want to follow a transition through a map.
+
+### Mapping a literature
+
+[@gonzalezmarquez2022]
+
+How many of an abstract's nearest neighbors survive the trip from words to a point on a map?
+The authors follow 19 million biomedical papers through TF-IDF, truncated SVD and t-SNE. The
+map picks out recognizable fields even after many individual papers have lost their neighbors.
+
+[@gonzalezmarquez2024]
+
+The follow-up embeds 21 million abstracts with PubMedBERT and t-SNE. On the [interactive
+map](https://static.nomic.ai/pubmed.html) you can search for a paper you know and see which
+field you land in. The paper follows the growth of COVID-19 research across specialties, so you
+can see what a publication date adds to a map built from words.
 
 ### Web Pages
 
