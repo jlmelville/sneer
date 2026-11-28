@@ -334,6 +334,26 @@ dimension from how neighborhoods grow with graph distance. The [intrinsic dimens
 guide](dimensionality.html) explores the related question of what neighborhood growth looks like
 when size is measured by perplexity.
 
+[@sun2014]
+
+What does a point's neighborhood look like as you turn up the precision of its Gaussian kernel?
+Sun and Marchand-Maillet follow the whole path, integrating the square root of the Fisher
+information along it. They compare these path lengths with those for data of known dimension.
+The smallvis derivation uses the Fisher information at one precision to estimate a local
+dimension. [Smallvis derivation](https://jlmelville.github.io/smallvis/package/articles/idp-theory.html#some-related-literature).
+
+[@levina2004]
+
+Levina and Bickel estimate dimension from the distances to a point's nearest neighbors. That
+makes a handy comparison for a perplexity-based estimate when all you have saved is a short
+neighbor list.
+
+[@mackay2005]
+
+Suppose you want a single dimension for the whole dataset. MacKay and Ghahramani pool the
+local estimates by averaging their reciprocals and then inverting. Their example on a
+five-dimensional manifold shows how much that order of operations matters with few neighbors.
+
 ## Multiscale Embedding
 
 [@lee2014-multiscale]
@@ -605,6 +625,24 @@ implementation.
 
 [@vandermaaten2014]
 
+Section 4.3 tries using one cell–cell interaction for all the pairs of points in two distant
+cells. The catch is that each time you do this, you have to find the points in both cells and
+give each its share of the force. In the paper's timing and accuracy comparison, Barnes–Hut
+comes out slightly ahead despite doing more force calculations.
+
+[@dehnen2000]
+
+Dehnen's gravity code offers a way around that bookkeeping. Accumulate each mutual interaction
+at the two cells, then pass the results down the tree once. This inspired the smallvis mutual
+tree, which uses the spread of points in each cell to approximate t-SNE's Cauchy repulsion.
+[Smallvis repulsion methods](https://jlmelville.github.io/smallvis/package/reference/smallvis.html#repulsion-methods).
+
+[@dehnen2014]
+
+When is a pair of cells far enough apart? Dehnen estimates the force error from their multipole
+moments and uses that estimate to decide which pairs to open. The paper also shows how to share
+the traversal among workers. Both are worth a look if you're implementing a mutual tree.
+
 [@vladymyrov2014]
 
 This paper uses the Fast Multipole Method (FMM) and finds it superior to Barnes-Hut when used in
@@ -618,6 +656,19 @@ FIt-SNE interpolates the repulsive forces on a grid and evaluates the grid convo
 Fourier transform. For a fixed grid the interpolation work is linear in the number of points. The
 transform itself depends on the grid size. [FIt-SNE code](https://github.com/KlugerLab/FIt-SNE).
 [Preprint](https://arxiv.org/abs/1712.09005).
+
+[@vanderuit2022]
+
+Van de Ruit, Billeter and Eisemann build one hierarchy over the embedded points and a second
+over the locations where they sample the field. Section 3 shows how their GPU implementation
+accumulates contributions in the field hierarchy, skipping empty space. At the end, each point
+gets its force by interpolation.
+
+[@essmann1995]
+
+Equation 4.9 gets a force from a mesh by differentiating the weights that spread a particle
+over nearby grid nodes. The same trick lets us get t-SNE repulsion from one scalar convolution.
+There's a [worked example in the gradient guide](gradients.html#mesh-gradient).
 
 [@debodt2018-bh]
 
@@ -634,6 +685,23 @@ code](https://github.com/CannyLab/tsne-cuda). [Preprint](https://arxiv.org/abs/1
 The Python library brings together Barnes–Hut and FFT interpolation, PCA initialization,
 multiscale affinities and placement of new points in an existing map. [openTSNE
 code](https://github.com/pavlin-policar/openTSNE) · [2019 preprint](https://doi.org/10.1101/731877).
+
+### Splitting near and far interactions
+
+[@springel2005]
+
+[@hardy2009]
+
+[@jiang2025]
+
+These methods use gravity and electrostatics kernels, but offer precedents for dividing the
+work when some parts of a map are much denser than others.
+Springel's GADGET-2 combines a mesh for long-range gravity with a tree for the short-range
+remainder. Hardy, Stone and Schulten make a smooth electrostatic kernel that agrees with the
+original beyond a cutoff, so only nearby pairs need a correction. Jiang and Greengard repeat
+the split across a hierarchy of length scales. For t-SNE, Hardy's construction suggests a
+particularly simple experiment. Smooth the Cauchy kernel inside a chosen radius, do the
+convolution on a coarse grid, and add back the difference for pairs inside that radius.
 
 ### Other Fast t-SNE Methods
 
@@ -744,6 +812,28 @@ The [R implementation of SPE](https://cran.r-project.org/package=spe) is in the 
 Laplacian eigenmaps give a set of coordinates directly from eigenvectors of a neighborhood graph.
 This is the spectral layout behind one common way to initialize UMAP, and a useful point of
 comparison for [exaggerated t-SNE](#attraction-and-repulsion).
+
+[@coifman2006]
+
+Diffusion maps turn a walk on the neighbor graph into coordinates. There's a detail worth
+checking if you implement the density correction. Once you reweight the affinity matrix, you
+have to calculate its row sums again to get the transition probabilities. The
+[smallvis spectral article](https://jlmelville.github.io/smallvis/package/articles/spectral.html#anisotropic-diffusion)
+works through both sets of degrees.
+
+[@berry2016]
+
+A single Gaussian bandwidth can leave points in a sparsely sampled region with very few
+neighbors. Berry and Harlim let the bandwidth grow where the data thin out. They work out how
+that choice changes both the limiting diffusion operator and the error in estimating it from a
+finite sample.
+
+[@cheng2024]
+
+Cheng, Tan and Wu take each point's distance to its $k$th neighbor as its local scale.
+Even the choice of how to combine the scales at the two ends of an edge affects the convergence
+rate of the graph Laplacian. The paper works out when a smooth choice helps.
+[Journal version](https://doi.org/10.1016/j.acha.2026.101919).
 
 [@kobak2019]
 

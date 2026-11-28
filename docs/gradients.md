@@ -1181,6 +1181,66 @@ $$
 
 Also familiar.
 
+### Getting t-SNE repulsion from a mesh {#mesh-gradient}
+
+Suppose we're approximating repulsion on a grid. We could calculate the force at each grid node
+and interpolate it back to the points. There's another possibility hiding in the gradient above.
+The normalizing sum $Z$ already contains what we need to calculate the repulsive gradient.
+
+Write $\mathbf{d}_{ij}=\mathbf{y}_i-\mathbf{y}_j$ and $w_{ij}=1/(1+\|\mathbf{d}_{ij}\|^2)$.
+In the part of the gradient containing $q_{ij}=w_{ij}/Z$, the repulsive numerator is
+
+$$
+\mathbf{R}_i=\sum_{j\ne i} w_{ij}^2\,\mathbf{d}_{ij}.
+$$
+
+The repulsive contribution to the *cost gradient* is $-4\mathbf{R}_i/Z$. Where does the four
+come from this time? Differentiating $w_{ij}$ with respect to $\mathbf y_i$ gives
+$-2w_{ij}^2\,\mathbf{d}_{ij}$. The ordered sum $Z=\sum_{k\ne l}w_{kl}$ includes both
+$w_{ij}$ and $w_{ji}$, so $\nabla_{\mathbf y_i}Z=-4\mathbf R_i$. In other words, the
+repulsive part of the gradient is $\nabla_{\mathbf y_i}\log Z$.
+
+Now hold the grid fixed. Let $s_a(\mathbf y_i)$ be the weight point $i$ gives to node
+$a$, with $\sum_a s_a(\mathbf y_i)=1$. Add up the weights at each node to get its mass
+$\rho_a=\sum_i s_a(\mathbf y_i)$. Let $K_{ab}$ be the Cauchy kernel between grid nodes $a$
+and $b$, including $K_{aa}=1$. One convolution gives the scalar field $\phi=K\rho$. If the
+grid has spacing $h$, the smallvis prototype approximates $Z$ by
+
+$$
+Z_h=\rho^\top K\rho-N.
+$$
+
+Why subtract $N$? In the exact sum, each point would contribute one if we included its
+interaction with itself. On the mesh that contribution depends on where the point falls
+between nodes. Subtracting $N$ can therefore leave a little self-interaction in the gradient.
+
+Moving point $i$ changes the grid masses through its own weights. The two appearances of
+$\rho$ give the same derivative because $K$ is symmetric. That leaves
+
+$$
+\begin{aligned}
+\nabla_{\mathbf y_i} Z_h
+  &=2\sum_a \phi_a\,\nabla_{\mathbf y_i}s_a(\mathbf y_i),\\
+\mathbf R_{i,h}
+  &=-\tfrac12\sum_a \phi_a\,\nabla_{\mathbf y_i}s_a(\mathbf y_i).
+\end{aligned}
+$$
+
+Here $\mathbf R_{i,h}=-\nabla_{\mathbf y_i}Z_h/4$ is the mesh approximation to the exact
+$\mathbf R_i$ above. Where $Z_h>0$, the repulsive contribution to the mesh cost gradient is
+$-4\mathbf R_{i,h}/Z_h$. One scalar field supplies both $Z_h$ and every $\mathbf R_{i,h}$.
+Interpolating the force itself would require a convolution with each force component as well.
+Essmann and co-workers use this differentiation trick for electrostatic forces in
+[equation 4.9 of their smooth particle mesh Ewald paper](https://doi.org/10.1063/1.470117).
+
+For a check we can do by hand, put two points at $1/2$ and $3/4$ on a line, with grid nodes at
+0 and 1. Use linear weights $(1-y,y)$. The masses are $(3/4,5/4)$, and the kernel between
+the two nodes is $1/2$, giving $\phi=(11/8,13/8)$. Move the first point a little to the right.
+Its weights change at rates $-1$ and $+1$, so the derivative of $Z_h$ is
+$2(13/8-11/8)=1/2$. That makes its mesh repulsive numerator $-1/8$. Direct summation for
+the same two points gives $-64/289$, about $-0.221$. A finite difference of $Z_h$ checks
+the differentiation. Comparing with $-64/289$ tells us what those two grid nodes cost us.
+
 ## Derivation of Some Force Constants
 
 I think we all deserve a long lie down now. But before we do, for the sake of completeness, let's

@@ -2526,6 +2526,67 @@ q_{ji}\right)
   \right)</span></p>
 <p>Also familiar.</p>
 </div>
+<div id="mesh-gradient" class="section level3">
+<h3>Getting t-SNE repulsion from a mesh</h3>
+<p>Suppose we’re approximating repulsion on a grid. We could calculate
+the force at each grid node and interpolate it back to the points.
+There’s another possibility hiding in the gradient above. The
+normalizing sum <span class="math inline">Z</span> already contains what
+we need to calculate the repulsive gradient.</p>
+<p>Write <span class="math inline">\mathbf{d}_{ij}=\mathbf{y}_i-\mathbf{y}_j</span> and
+<span class="math inline">w_{ij}=1/(1+\|\mathbf{d}_{ij}\|^2)</span>. In
+the part of the gradient containing <span class="math inline">q_{ij}=w_{ij}/Z</span>, the repulsive numerator
+is</p>
+<p><span class="math display">\mathbf{R}_i=\sum_{j\ne i}
+w_{ij}^2\,\mathbf{d}_{ij}.</span></p>
+<p>The repulsive contribution to the <em>cost gradient</em> is <span class="math inline">-4\mathbf{R}_i/Z</span>. Where does the four come
+from this time? Differentiating <span class="math inline">w_{ij}</span>
+with respect to <span class="math inline">\mathbf y_i</span> gives <span class="math inline">-2w_{ij}^2\,\mathbf{d}_{ij}</span>. The ordered sum
+<span class="math inline">Z=\sum_{k\ne l}w_{kl}</span> includes both
+<span class="math inline">w_{ij}</span> and <span class="math inline">w_{ji}</span>, so <span class="math inline">\nabla_{\mathbf y_i}Z=-4\mathbf R_i</span>. In other
+words, the repulsive part of the gradient is <span class="math inline">\nabla_{\mathbf y_i}\log Z</span>.</p>
+<p>Now hold the grid fixed. Let <span class="math inline">s_a(\mathbf
+y_i)</span> be the weight point <span class="math inline">i</span> gives
+to node <span class="math inline">a</span>, with <span class="math inline">\sum_a s_a(\mathbf y_i)=1</span>. Add up the weights
+at each node to get its mass <span class="math inline">\rho_a=\sum_i
+s_a(\mathbf y_i)</span>. Let <span class="math inline">K_{ab}</span> be
+the Cauchy kernel between grid nodes <span class="math inline">a</span>
+and <span class="math inline">b</span>, including <span class="math inline">K_{aa}=1</span>. One convolution gives the scalar
+field <span class="math inline">\phi=K\rho</span>. If the grid has
+spacing <span class="math inline">h</span>, the smallvis prototype
+approximates <span class="math inline">Z</span> by</p>
+<p><span class="math display">Z_h=\rho^\top K\rho-N.</span></p>
+<p>Why subtract <span class="math inline">N</span>? In the exact sum,
+each point would contribute one if we included its interaction with
+itself. On the mesh that contribution depends on where the point falls
+between nodes. Subtracting <span class="math inline">N</span> can
+therefore leave a little self-interaction in the gradient.</p>
+<p>Moving point <span class="math inline">i</span> changes the grid
+masses through its own weights. The two appearances of <span class="math inline">\rho</span> give the same derivative because <span class="math inline">K</span> is symmetric. That leaves</p>
+<p><span class="math display">\begin{aligned}
+\nabla_{\mathbf y_i} Z_h
+  &amp;=2\sum_a \phi_a\,\nabla_{\mathbf y_i}s_a(\mathbf y_i),\\
+\mathbf R_{i,h}
+  &amp;=-\tfrac12\sum_a \phi_a\,\nabla_{\mathbf y_i}s_a(\mathbf y_i).
+\end{aligned}</span></p>
+<p>Here <span class="math inline">\mathbf R_{i,h}=-\nabla_{\mathbf
+y_i}Z_h/4</span> is the mesh approximation to the exact <span class="math inline">\mathbf R_i</span> above. Where <span class="math inline">Z_h&gt;0</span>, the repulsive contribution to the
+mesh cost gradient is <span class="math inline">-4\mathbf
+R_{i,h}/Z_h</span>. One scalar field supplies both <span class="math inline">Z_h</span> and every <span class="math inline">\mathbf R_{i,h}</span>. Interpolating the force
+itself would require a convolution with each force component as well.
+Essmann and co-workers use this differentiation trick for electrostatic
+forces in <a href="https://doi.org/10.1063/1.470117">equation 4.9 of
+their smooth particle mesh Ewald paper</a>.</p>
+<p>For a check we can do by hand, put two points at <span class="math inline">1/2</span> and <span class="math inline">3/4</span>
+on a line, with grid nodes at 0 and 1. Use linear weights <span class="math inline">(1-y,y)</span>. The masses are <span class="math inline">(3/4,5/4)</span>, and the kernel between the two
+nodes is <span class="math inline">1/2</span>, giving <span class="math inline">\phi=(11/8,13/8)</span>. Move the first point a
+little to the right. Its weights change at rates <span class="math inline">-1</span> and <span class="math inline">+1</span>,
+so the derivative of <span class="math inline">Z_h</span> is <span class="math inline">2(13/8-11/8)=1/2</span>. That makes its mesh
+repulsive numerator <span class="math inline">-1/8</span>. Direct
+summation for the same two points gives <span class="math inline">-64/289</span>, about <span class="math inline">-0.221</span>. A finite difference of <span class="math inline">Z_h</span> checks the differentiation. Comparing
+with <span class="math inline">-64/289</span> tells us what those two
+grid nodes cost us.</p>
+</div>
 </div>
 <div id="derivation-of-some-force-constants" class="section level2">
 <h2>Derivation of Some Force Constants</h2>

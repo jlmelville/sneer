@@ -1984,6 +1984,32 @@ Granata and Carnevale estimate dimension from how neighborhoods grow
 with graph distance. The <a href="dimensionality.html">intrinsic
 dimensionality guide</a> explores the related question of what
 neighborhood growth looks like when size is measured by perplexity.</p>
+<p><span class="citation"><strong><span class="nocase">An Information
+Geometry of Statistical Manifold Learning</span></strong> K. Sun and S.
+Marchand-Maillet (2014). <em>International conference on machine
+learning</em>, Proceedings of machine learning research, 32, 1–9. <a href="https://proceedings.mlr.press/v32/suna14.html">https://proceedings.mlr.press/v32/suna14.html</a></span></p>
+<p>What does a point’s neighborhood look like as you turn up the
+precision of its Gaussian kernel? Sun and Marchand-Maillet follow the
+whole path, integrating the square root of the Fisher information along
+it. They compare these path lengths with those for data of known
+dimension. The smallvis derivation uses the Fisher information at one
+precision to estimate a local dimension. <a href="https://jlmelville.github.io/smallvis/package/articles/idp-theory.html#some-related-literature">Smallvis
+derivation</a>.</p>
+<p><span class="citation"><strong><span class="nocase">Maximum
+Likelihood Estimation of Intrinsic Dimension</span></strong> E. Levina
+and P. J. Bickel (2004). <em>Advances in neural information processing
+systems</em>, 17, 777–784. <a href="https://proceedings.neurips.cc/paper_files/paper/2004/hash/74934548253bcab8490ebd74afed7031-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2004/hash/74934548253bcab8490ebd74afed7031-Abstract.html</a></span></p>
+<p>Levina and Bickel estimate dimension from the distances to a point’s
+nearest neighbors. That makes a handy comparison for a perplexity-based
+estimate when all you have saved is a short neighbor list.</p>
+<p><span class="citation"><strong><span class="nocase">Comments on
+<span>“Maximum Likelihood Estimation of Intrinsic Dimension”</span> by
+E. Levina and P. Bickel (2004)</span></strong> D. J. C. MacKay and Z.
+Ghahramani (2005). Online note. <a href="https://www.inference.org.uk/mackay/dimension/">https://www.inference.org.uk/mackay/dimension/</a></span></p>
+<p>Suppose you want a single dimension for the whole dataset. MacKay and
+Ghahramani pool the local estimates by averaging their reciprocals and
+then inverting. Their example on a five-dimensional manifold shows how
+much that order of operations matters with few neighbors.</p>
 </div>
 </div>
 <div id="multiscale-embedding" class="section level2">
@@ -2358,6 +2384,28 @@ Yang, J. Peltonen, and S. Kaski (2013). <em><span class="nocase">International C
 t-SNE using Tree-Based Algorithms</span></strong> L. van der Maaten
 (2014). <em>Journal of Machine Learning Research</em>, 15(93),
 3221–3245. <a href="https://www.jmlr.org/papers/v15/vandermaaten14a.html">https://www.jmlr.org/papers/v15/vandermaaten14a.html</a></span></p>
+<p>Section 4.3 tries using one cell–cell interaction for all the pairs
+of points in two distant cells. The catch is that each time you do this,
+you have to find the points in both cells and give each its share of the
+force. In the paper’s timing and accuracy comparison, Barnes–Hut comes
+out slightly ahead despite doing more force calculations.</p>
+<p><span class="citation"><strong><span class="nocase">A Very Fast and
+Momentum-conserving Tree Code</span></strong> W. Dehnen (2000). <em>The
+Astrophysical Journal</em>, 536(1), L39–L42. DOI <a href="https://doi.org/10.1086/312724">10.1086/312724</a></span></p>
+<p>Dehnen’s gravity code offers a way around that bookkeeping.
+Accumulate each mutual interaction at the two cells, then pass the
+results down the tree once. This inspired the smallvis mutual tree,
+which uses the spread of points in each cell to approximate t-SNE’s
+Cauchy repulsion. <a href="https://jlmelville.github.io/smallvis/package/reference/smallvis.html#repulsion-methods">Smallvis
+repulsion methods</a>.</p>
+<p><span class="citation"><strong><span class="nocase">A fast multipole
+method for stellar dynamics</span></strong> W. Dehnen (2014).
+<em>Computational Astrophysics and Cosmology</em>, 1(1), 1. DOI <a href="https://doi.org/10.1186/s40668-014-0001-7">10.1186/s40668-014-0001-7</a></span></p>
+<p>When is a pair of cells far enough apart? Dehnen estimates the force
+error from their multipole moments and uses that estimate to decide
+which pairs to open. The paper also shows how to share the traversal
+among workers. Both are worth a look if you’re implementing a mutual
+tree.</p>
 <p><span class="citation"><strong><span class="nocase">Linear-time
 training of nonlinear low-dimensional embeddings</span></strong> M.
 Vladymyrov and M. Á. Carreira-Perpiñán (2014). <em><span class="nocase">Artificial Intelligence and Statistics</span></em>, <span class="nocase">Proceedings of Machine Learning Research</span>, 33,
@@ -2378,6 +2426,23 @@ S. Steinerberger, and Y. Kluger (2019). <em>Nature Methods</em>, 16(3),
 grid convolution with a fast Fourier transform. For a fixed grid the
 interpolation work is linear in the number of points. The transform
 itself depends on the grid size. <a href="https://github.com/KlugerLab/FIt-SNE">FIt-SNE code</a>. <a href="https://arxiv.org/abs/1712.09005">Preprint</a>.</p>
+<p><span class="citation"><strong><span class="nocase">An Efficient
+Dual-Hierarchy t-SNE Minimization</span></strong> M. van de Ruit, M.
+Billeter, and E. Eisemann (2022). <em>IEEE Transactions on Visualization
+and Computer Graphics</em>, 28(1), 614–622. DOI <a href="https://doi.org/10.1109/tvcg.2021.3114817">10.1109/tvcg.2021.3114817</a></span></p>
+<p>Van de Ruit, Billeter and Eisemann build one hierarchy over the
+embedded points and a second over the locations where they sample the
+field. Section 3 shows how their GPU implementation accumulates
+contributions in the field hierarchy, skipping empty space. At the end,
+each point gets its force by interpolation.</p>
+<p><span class="citation"><strong><span class="nocase">A smooth particle
+mesh Ewald method</span></strong> U. Essmann, L. Perera, M. L.
+Berkowitz, T. Darden, H. Lee, and L. G. Pedersen (1995). <em>The Journal
+of Chemical Physics</em>, 103(19), 8577–8593. DOI <a href="https://doi.org/10.1063/1.470117">10.1063/1.470117</a></span></p>
+<p>Equation 4.9 gets a force from a mesh by differentiating the weights
+that spread a particle over nearby grid nodes. The same trick lets us
+get t-SNE repulsion from one scalar convolution. There’s a <a href="gradients.html#mesh-gradient">worked example in the gradient
+guide</a>.</p>
 <p><span class="citation"><strong><span class="nocase">Extensive
 assessment of Barnes-Hut t-SNE</span></strong> C. de Bodt, D. Mulders,
 M. Verleysen, and J. A. Lee (2018). <em><span class="nocase">European
@@ -2400,6 +2465,33 @@ Embedding</span></strong> P. G. Poličar, M. Stražar, and B. Zupan
 <p>The Python library brings together Barnes–Hut and FFT interpolation,
 PCA initialization, multiscale affinities and placement of new points in
 an existing map. <a href="https://github.com/pavlin-policar/openTSNE">openTSNE code</a> · <a href="https://doi.org/10.1101/731877">2019 preprint</a>.</p>
+</div>
+<div id="splitting-near-and-far-interactions" class="section level3">
+<h3>Splitting near and far interactions</h3>
+<p><span class="citation"><strong><span class="nocase">The cosmological
+simulation code GADGET-2</span></strong> V. Springel (2005). <em>Monthly
+Notices of the Royal Astronomical Society</em>, 364(4), 1105–1134.
+DOI <a href="https://doi.org/10.1111/j.1365-2966.2005.09655.x">10.1111/j.1365-2966.2005.09655.x</a></span></p>
+<p><span class="citation"><strong><span class="nocase">Multilevel
+summation of electrostatic potentials using graphics processing
+units</span></strong> D. J. Hardy, J. E. Stone, and K. Schulten (2009).
+<em>Parallel Computing</em>, 35(3), 164–177. DOI <a href="https://doi.org/10.1016/j.parco.2008.12.005">10.1016/j.parco.2008.12.005</a></span></p>
+<p><span class="citation"><strong><span class="nocase">A dual-space
+multilevel kernel-splitting framework for discrete and continuous
+convolution</span></strong> S. Jiang and L. Greengard (2025).
+<em>Communications on Pure and Applied Mathematics</em>, 78(5),
+1086–1143. DOI <a href="https://doi.org/10.1002/cpa.22240">10.1002/cpa.22240</a></span></p>
+<p>These methods use gravity and electrostatics kernels, but offer
+precedents for dividing the work when some parts of a map are much
+denser than others. Springel’s GADGET-2 combines a mesh for long-range
+gravity with a tree for the short-range remainder. Hardy, Stone and
+Schulten make a smooth electrostatic kernel that agrees with the
+original beyond a cutoff, so only nearby pairs need a correction. Jiang
+and Greengard repeat the split across a hierarchy of length scales. For
+t-SNE, Hardy’s construction suggests a particularly simple experiment.
+Smooth the Cauchy kernel inside a chosen radius, do the convolution on a
+coarse grid, and add back the difference for pairs inside that
+radius.</p>
 </div>
 <div id="other-fast-t-sne-methods" class="section level3">
 <h3>Other Fast t-SNE Methods</h3>
@@ -2547,6 +2639,32 @@ Representation</span></strong> M. Belkin and P. Niyogi (2003).
 eigenvectors of a neighborhood graph. This is the spectral layout behind
 one common way to initialize UMAP, and a useful point of comparison for
 <a href="#attraction-and-repulsion">exaggerated t-SNE</a>.</p>
+<p><span class="citation"><strong><span class="nocase">Diffusion
+maps</span></strong> R. R. Coifman and S. Lafon (2006). <em>Applied and
+Computational Harmonic Analysis</em>, 21(1), 5–30. DOI <a href="https://doi.org/10.1016/j.acha.2006.04.006">10.1016/j.acha.2006.04.006</a></span></p>
+<p>Diffusion maps turn a walk on the neighbor graph into coordinates.
+There’s a detail worth checking if you implement the density correction.
+Once you reweight the affinity matrix, you have to calculate its row
+sums again to get the transition probabilities. The <a href="https://jlmelville.github.io/smallvis/package/articles/spectral.html#anisotropic-diffusion">smallvis
+spectral article</a> works through both sets of degrees.</p>
+<p><span class="citation"><strong><span class="nocase">Variable
+bandwidth diffusion kernels</span></strong> T. Berry and J. Harlim
+(2016). <em>Applied and Computational Harmonic Analysis</em>, 40(1),
+68–96. DOI <a href="https://doi.org/10.1016/j.acha.2015.01.001">10.1016/j.acha.2015.01.001</a></span></p>
+<p>A single Gaussian bandwidth can leave points in a sparsely sampled
+region with very few neighbors. Berry and Harlim let the bandwidth grow
+where the data thin out. They work out how that choice changes both the
+limiting diffusion operator and the error in estimating it from a finite
+sample.</p>
+<p><span class="citation"><strong><span class="nocase">Improved
+convergence rate of kNN graph Laplacians: differentiable self-tuned
+affinity</span></strong> X. Cheng, Y. Tan, and N. Wu (2024). arXiv
+preprint. <a href="https://arxiv.org/abs/2410.23212">https://arxiv.org/abs/2410.23212</a></span></p>
+<p>Cheng, Tan and Wu take each point’s distance to its <span class="math inline">k</span>th neighbor as its local scale. Even the
+choice of how to combine the scales at the two ends of an edge affects
+the convergence rate of the graph Laplacian. The paper works out when a
+smooth choice helps. <a href="https://doi.org/10.1016/j.acha.2026.101919">Journal
+version</a>.</p>
 <p><span class="citation"><strong><span class="nocase">The art of using
 t-SNE for single-cell transcriptomics</span></strong> D. Kobak and P.
 Berens (2019). <em>Nature Communications</em>, 10, 5416. DOI <a href="https://doi.org/10.1038/s41467-019-13056-x">10.1038/s41467-019-13056-x</a></span></p>
