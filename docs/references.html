@@ -2248,6 +2248,22 @@ of initialization and momentum in deep learning</span></strong> I.
 Sutskever, J. Martens, G. Dahl, and G. Hinton (2013). <em><span class="nocase">International Conference on Machine Learning</span></em>,
 <span class="nocase">Proceedings of Machine Learning Research</span>,
 28, 1139–1147. <a href="https://proceedings.mlr.press/v28/sutskever13.html">https://proceedings.mlr.press/v28/sutskever13.html</a></span></p>
+<p><span class="citation"><strong><span class="nocase">Nesterov momentum
+and gradient normalization to improve t-SNE convergence and neighborhood
+preservation, without early exaggeration</span></strong> P. Lambert, J.
+A. Lee, E. Couplet, and C. de Bodt (2023). <em><span class="nocase">European Symposium on Artificial Neural Networks,
+Computational Intelligence and Machine Learning</span></em>, 77–82. <a href="https://www.esann.org/sites/default/files/proceedings/2023/ES2023-147.pdf">https://www.esann.org/sites/default/files/proceedings/2023/ES2023-147.pdf</a></span></p>
+<p>This paper suggests that using Nesterov momentum with a high momentum
+coefficient (0.995), and scaling the gradient at each step so it has a
+constant RMS means you don’t need to use early exaggeration. I think you
+<a href="https://jlmelville.github.io/smallvis/package/articles/gradient-scaling.html">still
+need early exaggeration</a>. But if you keep it (and turn down the
+momentum a bit during the early exaggeration phase), the combination of
+Nesterov momentum and gradient scaling results in an optimizer that can
+be <em>twice</em> as efficient as the standard Delta-Bar-Delta
+optimization, i.e. you get the same results at 500 iterations with the
+Lambert optimization, compared to 1000 iterations with the default t-SNE
+optimization.</p>
 </div>
 <div id="adaptive-restart" class="section level3">
 <h3>Adaptive Restart</h3>

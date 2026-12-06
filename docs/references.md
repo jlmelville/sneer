@@ -524,6 +524,17 @@ give the momentum formulation used in many implementations.
 
 [@sutskever2013]
 
+[@lambert2023]
+
+This paper suggests that using Nesterov momentum with a high momentum coefficient (0.995), and
+scaling the gradient at each step so it has a constant RMS means you don't need to use early
+exaggeration. I think you [still need early exaggeration](https://jlmelville.github.io/smallvis/package/articles/gradient-scaling.html).
+But if you keep it (and turn down the momentum a bit during the early exaggeration phase), the
+combination of Nesterov momentum and gradient scaling results in an optimizer that can be *twice*
+as efficient as the standard Delta-Bar-Delta optimization, i.e. you get the same results at 500
+iterations with the Lambert optimization, compared to 1000 iterations with the default t-SNE
+optimization.
+
 ### Adaptive Restart
 
 [@odonoghue2015]
