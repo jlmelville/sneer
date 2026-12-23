@@ -22,7 +22,7 @@ with [SNE](#stochastic-neighbor-embedding-sne) and
 [t-SNE](#t-distributed-stochastic-neighbor-embedding-t-sne). To see how much of the input survives
 in the map, start with [neighborhood preservation](#neighborhood-preservation).
 
-The list includes papers and preprints available through November 2026. Coverage of parametric and
+The list includes papers and preprints available through December 2026. Coverage of parametric and
 out-of-sample methods such as [LION-tSNE](https://arxiv.org/abs/1708.04983) and graph layout
 methods such as [tsNET](https://doi.org/10.1111/cgf.13187) is selective. [Download the
 bibliography as BibTeX](references.bib).
@@ -351,6 +351,14 @@ PHATE builds a diffusion process on the neighbor graph before applying multidime
 distances between diffusion potentials. Its branching examples are a useful comparison if the
 feature you hope to see is a transition between groups.
 
+[@trofimov2023]
+
+Join pairs of points closer than some distance and see which points are connected. Now do
+the same in the map. With just seven points, Figure 2 shows how to keep track of disagreements
+as you increase the distance. Trofimov and co-workers show how to differentiate the
+Representation Topology Divergence and use it to train an autoencoder. For a slightly larger
+example, see the mammoth in Figure 1. [Preprint](https://arxiv.org/abs/2302.00136).
+
 [@lambert2022]
 
 Four points give you six distances. SQuadMDS normalizes these distances by their sum, separately
@@ -445,6 +453,14 @@ with the same radius can contain very different numbers of points. Zu and Tao us
 local to global intrinsic dimension to transform distances in the near neighborhood. The global
 estimate also sets how quickly similarities fall off with distance in the map.
 
+[@lai2026]
+
+What’s left of the data once the t-SNE plot looks like a disk? In Figure 4 Lai and Lijffijt
+sample a flat 128-dimensional space, embed the points and then give each point a random
+angle, keeping its distance from the center of the disk. For both t-SNE and PaCMAP the
+correlation between input and map distances drops from 0.15 to 0.13. Much of what little
+survived was how central each point was in the original data.
+
 ## Multiscale Embedding
 
 [@lee2014-multiscale]
@@ -534,6 +550,11 @@ combination of Nesterov momentum and gradient scaling results in an optimizer th
 as efficient as the standard Delta-Bar-Delta optimization, i.e. you get the same results at 500
 iterations with the Lambert optimization, compared to 1000 iterations with the default t-SNE
 optimization.
+
+In Table 1 Lambert and co-workers compare one run with the best of twelve combinations of
+learning rate and exaggeration using the [area under the $R_{NX}$ curve](analysis.html#rnx_auc_embed).
+On COIL-20 the best exaggeration factor for the standard optimizer was 1. So it dispensed
+with early exaggeration too.
 
 ### Adaptive Restart
 
@@ -716,6 +737,32 @@ On MNIST, with the distance normalization used in smallvis, random starting coor
 standard deviation of 0.0001 gave a smaller earth mover’s distance than the PCA layout.
 [Smallvis validation comparison](https://jlmelville.github.io/smallvis/package/articles/pacmap2.html#validation).
 
+[@smelser2026]
+
+Multiply both coordinates of every point by ten. You’ve kept all the same neighbors, but
+what’s happened to the “normalized” stress? In Figure 1 you can get all six possible rankings
+of MDS, t-SNE and a random layout of `iris` just by changing the scale. Smelser and co-workers
+minimize stress over the scale factor for each map. They also look at what rescaling does to
+t-SNE’s KL divergence. [Preprint](https://arxiv.org/abs/2510.08660).
+
+### Choosing quality measures
+
+[@machado2025]
+
+How dreadful can you make a plot look and still get a good score for
+[trustworthiness](#neighborhood-preservation)? Machado and co-workers start with a t-SNE
+plot and train a neural network to produce a new map that scores well on an approximation
+to trustworthiness. In Figure 4a most of the points have piled up in one corner. The drop
+in actual trustworthiness is 0.018.
+[Paper and supplement](https://diglib.eg.org/items/ade3539c-d3a4-4cf9-857a-d64c26cf6ac6).
+
+[@bae2025]
+
+One solution is to report several scores. But if they rank the maps in much the same order,
+you might be giving the same property several votes. Bae and co-workers rank 300 maps of
+each of 96 datasets, cluster the measures by how well their rankings agree and pick one
+measure from each cluster. [Preprint](https://arxiv.org/abs/2507.02225).
+
 ### How reliable is this group?
 
 [@jeon2022]
@@ -732,6 +779,22 @@ A map gets full marks for separating two classes by color. Did the classes separ
 in the input? Label-Trustworthiness and Label-Continuity compare how well labels form clusters
 in both spaces, so a map can lose credit for pulling apart classes that originally overlapped. A good
 question to bring to the [single-cell examples](#dont-use-t-sne-or-umap-at-all).
+
+[@ros2026]
+
+What about the empty space *between* the groups? Ros and co-workers use a Delaunay
+triangulation of the map. For each triangle, find the same three points in the input and
+work out the area of the triangle they form there. The Gap Index compares each triangle’s
+share of the total area in the two spaces. In Figure 5b t-SNE has kept all five clusters
+separate. Coloring in the triangles shows which gaps have widened and which have narrowed.
+[Preprint](https://arxiv.org/abs/2607.28324).
+
+[@quadri2021]
+
+There’s also the matter of how many clusters you can see in the first place. Try counting
+them in Figure 1b as Quadri and Rosen change the opacity of the points. You can also change
+how distinct the groups look by varying the [point size](visualization.html#cex) in `sneer`.
+[Preprint](https://arxiv.org/abs/2007.13872).
 
 ### How reliable is this point?
 
@@ -756,8 +819,32 @@ way to choose between two settings that give equally convincing plots.
 [@liu2025]
 
 Hold the rest of the map fixed and ask where one point should go. Sometimes it has two quite
-plausible homes. Liu and co-workers also look for points where a small change in the input
-produces a large jump in the map. Their diagnostics tell you where to look for either problem.
+plausible homes. Liu and co-workers’ perturbation score measures how far it moves when you
+perturb the input. Their singularity score looks at sensitivity to infinitesimal changes via
+the curvature of the loss at that point.
+
+[@vanderhoorn2026]
+
+Why choose just one of those homes? In Figure 1 a street number 1 that a classifier has
+mistaken for a 7 ends up among the sevens in a UMAP plot. Van der Hoorn and co-workers split
+the corresponding vertex in the neighbor graph so that one copy of the image can appear
+among the ones and another among the sevens. Compare the word associations in
+[multiple-maps t-SNE](#symmetric-stochastic-neighbor-embedding-ssne).
+[Preprint](https://arxiv.org/abs/2605.23540).
+
+[@jung2026]
+
+GhostUMAP2 makes extra copies of a point too, this time to see whether they end up together.
+Start the copies within a radius $r$ of the point in the initial layout. After optimizing
+UMAP, are they all still within a distance $d$ of it? You can change your mind about $d$
+without having to run UMAP again. [Paper](https://idclab.skku.edu/assets/GhostUMAP2.pdf).
+
+[@nylund2026]
+
+If you ran UMAP 1,000 times and got pretty much the same plot each time, would you believe
+it? In Figure 2 the median of the aligned maps reproduces the same patches of high and low
+density as a single run. The data are a sample from a single three-dimensional Gaussian.
+Nylund and co-workers try perturbing the input as well as varying the random seed.
 
 ## Scaling up {#miscellany}
 
@@ -971,6 +1058,14 @@ The [R implementation of SPE](https://cran.r-project.org/package=spe) is in the 
 
 ## Reading and comparing maps
 
+[@jeon2026]
+
+If you used t-SNE to find two groups, would you also use it to judge how far apart they
+were? Jeon and co-workers found plenty of examples of t-SNE and UMAP being used to assess
+distances between groups. Over 40% of the 136 visual analytics papers they reviewed gave
+no explicit reason for the choice of dimensionality reduction method. So they went and
+asked researchers how they chose. [Preprint](https://arxiv.org/abs/2506.08725).
+
 ### Initialization
 
 [@belkin2003]
@@ -1093,6 +1188,14 @@ initialization.
 SASNE first calculates biharmonic distances on a neighborhood graph, then uses them as input
 to t-SNE. The authors find that large perplexities improve distance-rank preservation in their
 examples and use 90% of the number of points as their default.
+
+[@saidi2026]
+
+Like [Isomap](#metric-multi-dimensional-scaling-mds), EmbedOR uses shortest paths on a
+neighbor graph. Saidi and co-workers use Ollivier–Ricci curvature to make it expensive to
+take a shortcut across an edge bridging two groups. You can also draw the pairs that are
+close by this distance on an existing t-SNE plot to see where it might have split a group.
+[Preprint](https://arxiv.org/abs/2509.03703).
 
 [@sidartaoliveira2026]
 
